@@ -239,6 +239,28 @@ PhotoAlbum/
 
 When contributing to this project:
 
+The [Photo Album Constitution](.specify/memory/constitution.md) records the repository
+baseline and adopted guardrails. Changes must preserve the upload, gallery, detail and
+delete flows and their existing URLs; extend the existing Spring MVC, Thymeleaf and
+Spring Data JPA patterns; and record a human-reviewed decision before adding a framework.
+Every schema change needs migration and rollback notes. New or changed UI must meet
+WCAG 2.2 AA, including keyboard access, visible focus, labels and contrast.
+
+Store only pseudonymous learner IDs when learner identification is needed, never learner
+names. Keep secrets out of code and configuration and read runtime credentials from
+environment variables. New or changed behaviour must ship with automated tests, existing
+tests must stay green, and every spec, plan and pull request needs human review before merge.
+
+Run the automated tests before merge:
+
+```bash
+mvn test
+```
+
+The existing suite contains a Spring context-load smoke test using H2; it does not yet
+verify the photo flows or WCAG compliance. The Dockerfile packages with `-DskipTests`,
+so building the image does not replace running the tests.
+
 - Follow Spring Boot best practices
 - Maintain database compatibility
 - Ensure UI/UX consistency

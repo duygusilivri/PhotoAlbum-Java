@@ -8,6 +8,8 @@
 
 **Input**: User description: "$ARGUMENTS"
 
+**Human Review**: [Pending, or reviewer and approval reference; required before merge]
+
 ## User Scenarios & Testing *(mandatory)*
 
 <!--
@@ -102,6 +104,29 @@
 
 - **[Entity 1]**: [What it represents, key attributes without implementation]
 - **[Entity 2]**: [What it represents, relationships to other entities]
+
+### Repository Guardrails *(mandatory)*
+
+Apply `.specify/memory/constitution.md`. Replace each prompt with feature-specific
+acceptance criteria or an explicit not-applicable explanation; do not claim compliance
+without evidence.
+
+- **Behaviour and URLs**: [Affected upload, gallery, detail and delete journeys and
+  existing URLs that MUST keep working, with regression acceptance scenarios]
+- **Architecture**: [How existing Spring MVC, Thymeleaf and Spring Data JPA patterns
+  are retained; link a recorded, human-reviewed decision for any new framework]
+- **Schema**: [Schema/data impact, or no schema change; require migration and rollback
+  notes in the plan and pull request for every schema change]
+- **Accessibility**: [WCAG 2.2 AA acceptance criteria for new or changed UI, including
+  keyboard access, visible focus, labels and contrast]
+- **Learner data**: [Required pseudonymous learner IDs only, never learner names;
+  state explicitly when learner identification is not required]
+- **Credentials**: [Required credential environment variables, or no credential
+  change; no committed secrets]
+- **Automated tests**: [Coverage of new or changed behaviour and affected existing
+  flows/URLs; existing tests MUST remain green]
+- **Human review**: [Approval references for this spec, the plan and pull request
+  MUST be recorded before merge]
 
 ## Success Criteria *(mandatory)*
 

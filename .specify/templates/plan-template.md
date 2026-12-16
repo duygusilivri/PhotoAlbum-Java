@@ -4,6 +4,8 @@
 
 **Input**: Feature specification from `/specs/[###-feature-name]/spec.md`
 
+**Human Review**: [Pending, or reviewer and approval reference; required before merge]
+
 **Note**: This template is filled in by the `/speckit.plan` command. See `.specify/templates/plan-template.md` for the execution workflow.
 
 ## Summary
@@ -38,9 +40,31 @@
 
 ## Constitution Check
 
-*GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
+*GATE: Assess before Phase 0 research and re-check after Phase 1 design.
+All applicable checks and human reviews MUST pass before merge.*
 
-[Gates determined based on constitution file]
+Use `.specify/memory/constitution.md` as the authority. Record planned evidence during
+design and completed evidence before merge; do not mark unperformed checks as passed.
+
+- **Behaviour and URLs**: Identify affected upload, gallery, detail and delete flows,
+  their existing URLs/methods/redirects, and regression checks preserving them.
+- **Existing architecture**: Extend Spring MVC, Thymeleaf and Spring Data JPA patterns.
+  Link a recorded, human-reviewed decision for any new framework.
+- **Schema safety**: For every schema change, include migration and rollback notes
+  covering schema/data impact, application steps and recovery/data-loss risks, including
+  JPA/Hibernate-driven changes; otherwise explain why no schema change is involved.
+- **Accessibility**: Define WCAG 2.2 AA acceptance criteria and verification for new or
+  changed UI, including keyboard access, visible focus, labels and contrast.
+- **Learner data**: Identify any required pseudonymous learner IDs; never store learner
+  names, and do not add learner identification when the feature does not need it.
+- **Credentials**: Read runtime credentials from environment variables; commit no
+  secrets in code, configuration, examples or documentation.
+- **Tests**: Plan automated coverage for new or changed behaviour and affected existing
+  flows/URLs. Require `mvn test` to stay green; Docker packaging skips tests.
+- **Human review**: Record spec and plan reviewers/approval status and require human
+  review of both documents and the pull request before merge. Pending review is not approval.
+
+For inapplicable checks, record a reason. Open compliance failures block merge.
 
 ## Project Structure
 

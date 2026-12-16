@@ -9,9 +9,33 @@ description: "Task list template for feature implementation"
 
 **Prerequisites**: plan.md (required), spec.md (required for user stories), research.md, data-model.md, contracts/
 
-**Tests**: The examples below include test tasks. Tests are OPTIONAL - only include them if explicitly requested in the feature specification.
+**Tests**: Automated tests are REQUIRED for new or changed behaviour, even when the
+specification does not explicitly request them. Existing tests MUST remain green.
+Documentation-only work does not require new behaviour tests.
 
 **Organization**: Tasks are grouped by user story to enable independent implementation and testing of each story.
+
+## Constitution-Driven Work
+
+Read `.specify/memory/constitution.md` and the plan's Constitution Check. Generate
+concrete tasks with file paths for each applicable obligation; explain inapplicable
+items instead of silently omitting them:
+
+- Preserve affected upload, gallery, detail and delete flows and their existing
+  URLs/methods/redirects with focused regression checks.
+- Reuse Spring MVC, Thymeleaf and Spring Data JPA patterns; record a human-reviewed
+  decision before introducing any new framework.
+- Include migration and rollback notes for every schema change, including JPA-driven
+  changes; link the notes from the plan and pull request.
+- Implement and verify WCAG 2.2 AA for new or changed UI, including keyboard access,
+  visible focus, labels and contrast.
+- Check that learner identification, if needed, uses pseudonymous IDs only and never
+  stores learner names; check that runtime credentials come from environment variables
+  and that no secrets are committed.
+- Add automated coverage for new or changed behaviour and run `mvn test` before merge.
+  A Docker build skips tests and is not sufficient.
+- Record human review of the spec, plan and pull request before merge. Agent completion
+  is not human approval.
 
 ## Format: `[ID] [P?] [Story] Description`
 
@@ -21,10 +45,10 @@ description: "Task list template for feature implementation"
 
 ## Path Conventions
 
-- **Single project**: `src/`, `tests/` at repository root
-- **Web app**: `backend/src/`, `frontend/src/`
-- **Mobile**: `api/src/`, `ios/src/` or `android/src/`
-- Paths shown below assume single project - adjust based on plan.md structure
+- **Java application**: `src/main/java/com/photoalbum/` (controller, service,
+  repository, model), `src/main/resources/templates/`, `src/main/resources/static/`
+- **Tests**: `src/test/java/com/photoalbum/`, `src/test/resources/`
+- Use the existing structure; replace sample class names with actual feature paths.
 
 <!--
   ============================================================================
@@ -49,9 +73,9 @@ description: "Task list template for feature implementation"
 
 **Purpose**: Project initialization and basic structure
 
-- [ ] T001 Create project structure per implementation plan
-- [ ] T002 Initialize [language] project with [framework] dependencies
-- [ ] T003 [P] Configure linting and formatting tools
+- [ ] T001 Identify affected existing files and URL contracts in specs/[feature]/plan.md
+- [ ] T002 Record any proposed framework decision in specs/[feature]/research.md
+- [ ] T003 [P] Define automated test scenarios in specs/[feature]/spec.md
 
 ---
 
@@ -63,9 +87,9 @@ description: "Task list template for feature implementation"
 
 Examples of foundational tasks (adjust based on your project):
 
-- [ ] T004 Setup database schema and migrations framework
-- [ ] T005 [P] Implement authentication/authorization framework
-- [ ] T006 [P] Setup API routing and middleware structure
+- [ ] T004 Document migration and rollback notes for schema changes in specs/[feature]/data-model.md
+- [ ] T005 [P] Review credential environment-variable requirements in specs/[feature]/plan.md
+- [ ] T006 [P] Record preserved photo-flow URL contracts in specs/[feature]/contracts/
 - [ ] T007 Create base models/entities that all stories depend on
 - [ ] T008 Configure error handling and logging infrastructure
 - [ ] T009 Setup environment configuration management
@@ -80,19 +104,19 @@ Examples of foundational tasks (adjust based on your project):
 
 **Independent Test**: [How to verify this story works on its own]
 
-### Tests for User Story 1 (OPTIONAL - only if tests requested) ⚠️
+### Tests for User Story 1 (REQUIRED for new or changed behaviour)
 
-> **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
+> Cover new or changed behaviour and affected existing flow/URL contracts.
 
-- [ ] T010 [P] [US1] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T011 [P] [US1] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T010 [P] [US1] Add endpoint regression tests in src/test/java/com/photoalbum/[Controller]Tests.java
+- [ ] T011 [P] [US1] Add journey tests in src/test/java/com/photoalbum/[Journey]Tests.java
 
 ### Implementation for User Story 1
 
-- [ ] T012 [P] [US1] Create [Entity1] model in src/models/[entity1].py
-- [ ] T013 [P] [US1] Create [Entity2] model in src/models/[entity2].py
-- [ ] T014 [US1] Implement [Service] in src/services/[service].py (depends on T012, T013)
-- [ ] T015 [US1] Implement [endpoint/feature] in src/[location]/[file].py
+- [ ] T012 [P] [US1] Update [Entity1] in src/main/java/com/photoalbum/model/[Entity1].java
+- [ ] T013 [P] [US1] Update [Entity2] in src/main/java/com/photoalbum/model/[Entity2].java
+- [ ] T014 [US1] Implement [Service] in src/main/java/com/photoalbum/service/impl/[Service]Impl.java (depends on T012, T013)
+- [ ] T015 [US1] Implement [endpoint/feature] in src/main/java/com/photoalbum/controller/[Controller].java
 - [ ] T016 [US1] Add validation and error handling
 - [ ] T017 [US1] Add logging for user story 1 operations
 
@@ -106,16 +130,16 @@ Examples of foundational tasks (adjust based on your project):
 
 **Independent Test**: [How to verify this story works on its own]
 
-### Tests for User Story 2 (OPTIONAL - only if tests requested) ⚠️
+### Tests for User Story 2 (REQUIRED for new or changed behaviour)
 
-- [ ] T018 [P] [US2] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T019 [P] [US2] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T018 [P] [US2] Add endpoint regression tests in src/test/java/com/photoalbum/[Controller]Tests.java
+- [ ] T019 [P] [US2] Add journey tests in src/test/java/com/photoalbum/[Journey]Tests.java
 
 ### Implementation for User Story 2
 
-- [ ] T020 [P] [US2] Create [Entity] model in src/models/[entity].py
-- [ ] T021 [US2] Implement [Service] in src/services/[service].py
-- [ ] T022 [US2] Implement [endpoint/feature] in src/[location]/[file].py
+- [ ] T020 [P] [US2] Update [Entity] in src/main/java/com/photoalbum/model/[Entity].java
+- [ ] T021 [US2] Implement [Service] in src/main/java/com/photoalbum/service/impl/[Service]Impl.java
+- [ ] T022 [US2] Implement [endpoint/feature] in src/main/java/com/photoalbum/controller/[Controller].java
 - [ ] T023 [US2] Integrate with User Story 1 components (if needed)
 
 **Checkpoint**: At this point, User Stories 1 AND 2 should both work independently
@@ -128,16 +152,16 @@ Examples of foundational tasks (adjust based on your project):
 
 **Independent Test**: [How to verify this story works on its own]
 
-### Tests for User Story 3 (OPTIONAL - only if tests requested) ⚠️
+### Tests for User Story 3 (REQUIRED for new or changed behaviour)
 
-- [ ] T024 [P] [US3] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T025 [P] [US3] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T024 [P] [US3] Add endpoint regression tests in src/test/java/com/photoalbum/[Controller]Tests.java
+- [ ] T025 [P] [US3] Add journey tests in src/test/java/com/photoalbum/[Journey]Tests.java
 
 ### Implementation for User Story 3
 
-- [ ] T026 [P] [US3] Create [Entity] model in src/models/[entity].py
-- [ ] T027 [US3] Implement [Service] in src/services/[service].py
-- [ ] T028 [US3] Implement [endpoint/feature] in src/[location]/[file].py
+- [ ] T026 [P] [US3] Update [Entity] in src/main/java/com/photoalbum/model/[Entity].java
+- [ ] T027 [US3] Implement [Service] in src/main/java/com/photoalbum/service/impl/[Service]Impl.java
+- [ ] T028 [US3] Implement [endpoint/feature] in src/main/java/com/photoalbum/controller/[Controller].java
 
 **Checkpoint**: All user stories should now be independently functional
 
@@ -154,7 +178,7 @@ Examples of foundational tasks (adjust based on your project):
 - [ ] TXXX [P] Documentation updates in docs/
 - [ ] TXXX Code cleanup and refactoring
 - [ ] TXXX Performance optimization across all stories
-- [ ] TXXX [P] Additional unit tests (if requested) in tests/unit/
+- [ ] TXXX [P] Add required behaviour/regression tests in src/test/java/com/photoalbum/
 - [ ] TXXX Security hardening
 - [ ] TXXX Run quickstart.md validation
 
@@ -179,7 +203,7 @@ Examples of foundational tasks (adjust based on your project):
 
 ### Within Each User Story
 
-- Tests (if included) MUST be written and FAIL before implementation
+- Automated tests MUST cover new or changed behaviour and affected existing URLs
 - Models before services
 - Services before endpoints
 - Core implementation before integration
@@ -199,13 +223,13 @@ Examples of foundational tasks (adjust based on your project):
 ## Parallel Example: User Story 1
 
 ```bash
-# Launch all tests for User Story 1 together (if tests requested):
-Task: "Contract test for [endpoint] in tests/contract/test_[name].py"
-Task: "Integration test for [user journey] in tests/integration/test_[name].py"
+# Author independent test files for User Story 1 in parallel:
+Task: "Endpoint regression tests in src/test/java/com/photoalbum/[Controller]Tests.java"
+Task: "Journey tests in src/test/java/com/photoalbum/[Journey]Tests.java"
 
 # Launch all models for User Story 1 together:
-Task: "Create [Entity1] model in src/models/[entity1].py"
-Task: "Create [Entity2] model in src/models/[entity2].py"
+Task: "Update [Entity1] in src/main/java/com/photoalbum/model/[Entity1].java"
+Task: "Update [Entity2] in src/main/java/com/photoalbum/model/[Entity2].java"
 ```
 
 ---
@@ -246,7 +270,7 @@ With multiple developers:
 - [P] tasks = different files, no dependencies
 - [Story] label maps task to specific user story for traceability
 - Each user story should be independently completable and testable
-- Verify tests fail before implementing
+- Verify new and existing tests pass before merge
 - Commit after each task or logical group
 - Stop at any checkpoint to validate story independently
 - Avoid: vague tasks, same file conflicts, cross-story dependencies that break independence
