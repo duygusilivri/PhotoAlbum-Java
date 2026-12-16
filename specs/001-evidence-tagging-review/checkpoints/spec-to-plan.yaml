@@ -1,0 +1,93 @@
+metadata:
+  generated: "2026-12-16"
+  source_spec: "specs/001-evidence-tagging-review/spec.md"
+  target_plan: "specs/001-evidence-tagging-review/plan.md"
+summary:
+  total_requirements: 19
+  covered_requirements: 19
+  missing_requirements: 0
+  coverage_percentage: 100.0
+requirements:
+  - req_id: "REQ-001"
+    req_description: "Preserve existing URL contracts and photo behaviours"
+    plan_mapping:
+      items: [{item_id: "1.1"}, {item_id: "1.2"}, {item_id: "3.1"}, {item_id: "6.2"}, {item_id: "7.1"}]
+  - req_id: "REQ-002"
+    req_description: "Independent optional learner and unit tags"
+    plan_mapping:
+      items: [{item_id: "2.1"}, {item_id: "4.1"}]
+  - req_id: "REQ-003"
+    req_description: "Associate supplied tags only with successful uploads"
+    plan_mapping:
+      items: [{item_id: "2.1"}, {item_id: "4.1"}]
+  - req_id: "REQ-004"
+    req_description: "Shared trim, absent blanks and exact case-insensitive unit matching"
+    plan_mapping:
+      items: [{item_id: "2.1"}, {item_id: "4.1"}, {item_id: "6.1"}]
+  - req_id: "REQ-005"
+    req_description: "Learner 64 and free-text unit 32 limits without truncation"
+    plan_mapping:
+      items: [{item_id: "2.1"}, {item_id: "4.1"}, {item_id: "6.1"}]
+  - req_id: "REQ-006"
+    req_description: "Permitted detail viewers see supplied and missing tags"
+    plan_mapping:
+      items: [{item_id: "4.2"}]
+  - req_id: "REQ-007"
+    req_description: "Staff exact unit filtering with active value and clear action"
+    plan_mapping:
+      items: [{item_id: "6.1"}, {item_id: "6.2"}]
+  - req_id: "REQ-008"
+    req_description: "Blank/reset restores all and no matches has an explicit state"
+    plan_mapping:
+      items: [{item_id: "6.1"}, {item_id: "6.2"}]
+  - req_id: "REQ-009"
+    req_description: "New and legacy evidence starts Unreviewed"
+    plan_mapping:
+      items: [{item_id: "1.2"}, {item_id: "2.1"}, {item_id: "3.1"}, {item_id: "5.1"}]
+  - req_id: "REQ-010"
+    req_description: "Review requires a trimmed comment of 1-500 characters"
+    plan_mapping:
+      items: [{item_id: "5.1"}, {item_id: "5.2"}]
+  - req_id: "REQ-011"
+    req_description: "Atomic review attributes from trusted username and system time"
+    plan_mapping:
+      items: [{item_id: "2.1"}, {item_id: "5.1"}, {item_id: "5.2"}]
+  - req_id: "REQ-012"
+    req_description: "Staff review status and details with explicit timezone"
+    plan_mapping:
+      items: [{item_id: "5.2"}]
+  - req_id: "REQ-013"
+    req_description: "At most one review with no concurrent overwrite or partial success"
+    plan_mapping:
+      items: [{item_id: "2.1"}, {item_id: "5.1"}]
+  - req_id: "REQ-014"
+    req_description: "Existing administrator only and account-level attribution"
+    plan_mapping:
+      items: [{item_id: "2.2"}, {item_id: "5.1"}, {item_id: "5.2"}]
+  - req_id: "REQ-015"
+    req_description: "All new evidence metadata and filtering restricted to staff"
+    plan_mapping:
+      items: [{item_id: "2.2"}, {item_id: "4.2"}, {item_id: "5.2"}, {item_id: "6.1"}, {item_id: "6.2"}]
+  - req_id: "REQ-016"
+    req_description: "Pseudonymous learner IDs only with no learner-name data or logs"
+    plan_mapping:
+      items: [{item_id: "2.2"}, {item_id: "4.1"}, {item_id: "4.2"}, {item_id: "7.1"}]
+  - req_id: "REQ-017"
+    req_description: "WCAG 2.2 AA for changed UI"
+    plan_mapping:
+      items: [{item_id: "4.2"}, {item_id: "5.2"}, {item_id: "6.2"}, {item_id: "7.1"}]
+  - req_id: "REQ-018"
+    req_description: "Accessible explicit failures and safe text rendering"
+    plan_mapping:
+      items: [{item_id: "2.2"}, {item_id: "4.1"}, {item_id: "4.2"}, {item_id: "5.1"}, {item_id: "5.2"}, {item_id: "6.1"}, {item_id: "6.2"}]
+  - req_id: "REQ-019"
+    req_description: "Delete review with evidence and replacement starts anew"
+    plan_mapping:
+      items: [{item_id: "1.2"}, {item_id: "2.1"}, {item_id: "3.1"}, {item_id: "5.1"}, {item_id: "7.1"}]
+missing_requirements: []
+orphan_plan_items: []
+validation:
+  passed: true
+  errors: []
+  warnings: []
+  notes: "Traceability only; implementation, runtime evidence and human approvals remain pending."

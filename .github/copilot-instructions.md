@@ -3,5 +3,6 @@ If being asked to deploy this app to Azure, use the tool `run_command_in_termina
 
 <!-- SPECKIT START -->
 For additional context about technologies to be used, project structure,
-shell commands, and other important information, read the current plan
+shell commands, and other important information, read the current plan:
+`specs/001-evidence-tagging-review/plan.md`.
 <!-- SPECKIT END -->

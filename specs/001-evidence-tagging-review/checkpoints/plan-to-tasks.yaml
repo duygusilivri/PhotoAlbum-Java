@@ -1,0 +1,196 @@
+metadata:
+  generated: "2026-12-16"
+  source_plan: "specs/001-evidence-tagging-review/plan.md"
+  target_tasks: "specs/001-evidence-tagging-review/tasks.md"
+  phase_basis: "Plan phases/items; execution phases and local task IDs are in tasks.md."
+summary:
+  total_plan_items: 12
+  covered_plan_items: 12
+  missing_plan_items: 0
+  coverage_percentage: 100.0
+  total_tasks_generated: 41
+  orphan_tasks: 0
+phases:
+  - phase_id: "Phase-1"
+    phase_name: "Setup and Preservation"
+    items:
+      - item_id: "1.1"
+        description: "Characterise existing contracts"
+        tasks:
+          - task_id: "T001"
+            description: "Record baseline, environment and original URL contracts"
+          - task_id: "T010"
+            description: "Add legacy MVC contract tests"
+      - item_id: "1.2"
+        description: "Make JPA expansion non-destructive"
+        tasks:
+          - task_id: "T002"
+            description: "Use runtime update and fail on DDL error"
+          - task_id: "T035"
+            description: "Rehearse and record isolated Oracle migration/restart/rollback"
+  - phase_id: "Phase-2"
+    phase_name: "Foundational Data and Access Boundaries"
+    items:
+      - item_id: "2.1"
+        description: "Extend existing aggregate and repository"
+        tasks:
+          - task_id: "T003"
+            description: "Test native hydration and review-state invariants"
+          - task_id: "T004"
+            description: "Add nullable Photo fields and derived review state"
+          - task_id: "T005"
+            description: "Update five native projections without changing old contracts"
+      - item_id: "2.2"
+        description: "Enforce staff access at server boundary"
+        tasks:
+          - task_id: "T006"
+            description: "Test real HTTP Basic and review-only CSRF boundaries"
+          - task_id: "T007"
+            description: "Add ADMIN matchers and scoped cookie CSRF protection"
+          - task_id: "T008"
+            description: "Add trusted staff model flags and private cache boundaries"
+  - phase_id: "Phase-3"
+    phase_name: "US1 - Preserve Existing Photo Journeys"
+    items:
+      - item_id: "3.1"
+        description: "Preserve service and deletion semantics"
+        tasks:
+          - task_id: "T009"
+            description: "Test untagged service upload and delete outcomes"
+          - task_id: "T011"
+            description: "Prove reviewed deletion, rollback and new-upload lifecycle"
+          - task_id: "T012"
+            description: "Run and record the independent US1 preservation checkpoint"
+  - phase_id: "Phase-4"
+    phase_name: "US2 - Tag Coursework Evidence"
+    items:
+      - item_id: "4.1"
+        description: "Validate once per request and persist per successful file"
+        tasks:
+          - task_id: "T013"
+            description: "Test tag boundaries and direct-service validation"
+          - task_id: "T015"
+            description: "Add shared immutable EvidenceTags normalisation"
+          - task_id: "T016"
+            description: "Add compatible tagged service overload"
+          - task_id: "T017"
+            description: "Add controller preflight and explicit upload response mapping"
+      - item_id: "4.2"
+        description: "Extend existing upload/detail presentation safely"
+        tasks:
+          - task_id: "T014"
+            description: "Test upload associations, escaping and anonymous non-disclosure"
+          - task_id: "T018"
+            description: "Add private tag fields, safe DOM and keyboard picker"
+          - task_id: "T019"
+            description: "Run and record independent tagged-upload acceptance"
+  - phase_id: "Phase-5"
+    phase_name: "US3 - Record a Single Moderation Review"
+    items:
+      - item_id: "5.1"
+        description: "Implement transactional first-review command"
+        tasks:
+          - task_id: "T020"
+            description: "Test comment bounds, auth, fixed Clock and review outcomes"
+          - task_id: "T022"
+            description: "Test real concurrent review/delete and stale-save safety"
+          - task_id: "T023"
+            description: "Add guarded native first-review command"
+          - task_id: "T024"
+            description: "Add Clock, ReviewOutcome and trusted transactional review service"
+      - item_id: "5.2"
+        description: "Add review form and status views"
+        tasks:
+          - task_id: "T021"
+            description: "Test real auth/CSRF, forgery, conflicts and privacy"
+          - task_id: "T025"
+            description: "Add review endpoint with explicit responses"
+          - task_id: "T026"
+            description: "Add review form, UTC status and accessible feedback"
+          - task_id: "T027"
+            description: "Run and record independent moderation acceptance"
+  - phase_id: "Phase-6"
+    phase_name: "US4 - Filter the Existing Gallery"
+    items:
+      - item_id: "6.1"
+        description: "Reuse tag validation for unit filtering"
+        tasks:
+          - task_id: "T028"
+            description: "Test filter permissions, shared validation and failures"
+          - task_id: "T029"
+            description: "Test native exact unit matching and ordering"
+          - task_id: "T031"
+            description: "Add exact native query and protected filter service"
+      - item_id: "6.2"
+        description: "Integrate filtering without breaking upload/navigation"
+        tasks:
+          - task_id: "T030"
+            description: "Test filter/reset, auth, navigation and explicit failures"
+          - task_id: "T032"
+            description: "Add optional filter controller integration and explicit errors"
+          - task_id: "T033"
+            description: "Add accessible filter UI and authoritative upload refresh"
+          - task_id: "T034"
+            description: "Run and record independent filter acceptance"
+  - phase_id: "Phase-7"
+    phase_name: "Cross-Cutting Validation and Human Sign-Off"
+    items:
+      - item_id: "7.1"
+        description: "Establish behaviour, database and accessibility evidence"
+        tasks:
+          - task_id: "T036"
+            description: "Run Java 8 and isolated Oracle JUnit validation"
+          - task_id: "T037"
+            description: "Record rendered WCAG 2.2 AA verification"
+          - task_id: "T038"
+            description: "Measure 100 filter and 100 review actions on 1000 items"
+          - task_id: "T039"
+            description: "Review learner-data, privacy and credential boundaries"
+          - task_id: "T040"
+            description: "Update README usage, constraints and runbook links"
+          - task_id: "T041"
+            description: "Obtain actual human spec, plan and PR approvals"
+missing_plan_items: []
+orphan_tasks: []
+upstream_trace:
+  - plan_item: "1.1"
+    source_requirements: ["REQ-001"]
+    tasks: ["T001", "T010"]
+  - plan_item: "1.2"
+    source_requirements: ["REQ-001", "REQ-009", "REQ-019"]
+    tasks: ["T002", "T035"]
+  - plan_item: "2.1"
+    source_requirements: ["REQ-002", "REQ-003", "REQ-004", "REQ-005", "REQ-009", "REQ-011", "REQ-013", "REQ-019"]
+    tasks: ["T003", "T004", "T005"]
+  - plan_item: "2.2"
+    source_requirements: ["REQ-014", "REQ-015", "REQ-016", "REQ-018"]
+    tasks: ["T006", "T007", "T008"]
+  - plan_item: "3.1"
+    source_requirements: ["REQ-001", "REQ-009", "REQ-019"]
+    tasks: ["T009", "T011", "T012"]
+  - plan_item: "4.1"
+    source_requirements: ["REQ-002", "REQ-003", "REQ-004", "REQ-005", "REQ-016", "REQ-018"]
+    tasks: ["T013", "T015", "T016", "T017"]
+  - plan_item: "4.2"
+    source_requirements: ["REQ-006", "REQ-015", "REQ-016", "REQ-017", "REQ-018"]
+    tasks: ["T014", "T018", "T019"]
+  - plan_item: "5.1"
+    source_requirements: ["REQ-009", "REQ-010", "REQ-011", "REQ-013", "REQ-014", "REQ-018", "REQ-019"]
+    tasks: ["T020", "T022", "T023", "T024"]
+  - plan_item: "5.2"
+    source_requirements: ["REQ-010", "REQ-011", "REQ-012", "REQ-014", "REQ-015", "REQ-017", "REQ-018"]
+    tasks: ["T021", "T025", "T026", "T027"]
+  - plan_item: "6.1"
+    source_requirements: ["REQ-004", "REQ-005", "REQ-007", "REQ-008", "REQ-015", "REQ-018"]
+    tasks: ["T028", "T029", "T031"]
+  - plan_item: "6.2"
+    source_requirements: ["REQ-001", "REQ-007", "REQ-008", "REQ-015", "REQ-017", "REQ-018"]
+    tasks: ["T030", "T032", "T033", "T034"]
+  - plan_item: "7.1"
+    source_requirements: ["REQ-001", "REQ-016", "REQ-017", "REQ-019"]
+    tasks: ["T036", "T037", "T038", "T039", "T040", "T041"]
+validation:
+  passed: true
+  errors: []
+  warnings: []
+  notes: "Traceability of 41 unchecked execution tasks only; no implementation, runtime evidence or human approval claimed."
