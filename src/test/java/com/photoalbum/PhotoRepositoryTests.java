@@ -37,9 +37,15 @@ class PhotoRepositoryTests {
         Photo older = photo("older.png", 1, new byte[]{1, 2, 3});
         Photo newer = photo("newer.png", 3, new byte[]{4, 5, 6, 7});
         newer.setUnitCode("\u00a0Unit 03/%_ ");
+        newer.setLearnerId("L-1042");
         entityManager.persist(older);
         entityManager.persist(newer);
         entityManager.flush();
+        entityManager.getEntityManager().createNativeQuery(
+                "UPDATE PHOTOS SET REVIEW_COMMENT = 'Synthetic review', REVIEWED_BY = 'test-admin', " +
+                "REVIEWED_AT = :time WHERE ID = :id")
+                .setParameter("time", Timestamp.valueOf(LocalDateTime.of(2026, 12, 4, 12, 0)))
+                .setParameter("id", newer.getId()).executeUpdate();
         entityManager.clear();
 
         List<Photo> result;
@@ -76,6 +82,12 @@ class PhotoRepositoryTests {
             assertEquals(original.getHeight(), loaded.getHeight());
             assertArrayEquals(original.getPhotoData(), loaded.getPhotoData());
             assertEquals(original == newer ? "Unit 03/%_" : null, loaded.getUnitCode());
+            assertEquals(original == newer ? "L-1042" : null, loaded.getLearnerId());
+            assertEquals(original == newer, loaded.isReviewed());
+            assertEquals(original == newer ? "Synthetic review" : null, loaded.getReviewComment());
+            assertEquals(original == newer ? "test-admin" : null, loaded.getReviewedBy());
+            assertEquals(original == newer ? LocalDateTime.of(2026, 12, 4, 12, 0) : null,
+                    loaded.getReviewedAt());
         }
     }
 
@@ -103,6 +115,53 @@ class PhotoRepositoryTests {
         assertEquals(uploadedAt, loaded.getUploadedAt());
         assertArrayEquals(new byte[]{1, 2, 3}, loaded.getPhotoData());
         assertNull(loaded.getUnitCode());
+        assertNull(loaded.getLearnerId());
+        assertNull(loaded.getReviewComment());
+        assertNull(loaded.getReviewedBy());
+        assertNull(loaded.getReviewedAt());
+        assertFalse(loaded.isReviewed());
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {
+            "REVIEW_COMMENT = 'Synthetic review'",
+            "REVIEWED_BY = 'test-admin'",
+            "REVIEWED_AT = CURRENT_TIMESTAMP",
+            "REVIEW_COMMENT = 'Synthetic review', REVIEWED_BY = 'test-admin'",
+            "REVIEW_COMMENT = 'Synthetic review', REVIEWED_AT = CURRENT_TIMESTAMP",
+            "REVIEWED_BY = 'test-admin', REVIEWED_AT = CURRENT_TIMESTAMP",
+            "REVIEW_COMMENT = ' ', REVIEWED_BY = 'test-admin', REVIEWED_AT = CURRENT_TIMESTAMP",
+            "REVIEW_COMMENT = 'Synthetic review', REVIEWED_BY = ' ', REVIEWED_AT = CURRENT_TIMESTAMP"
+    })
+    void incompleteOrBlankReviewTriplesAreIntegrityErrors(String assignments) {
+        Photo photo = photo("integrity.png", 1, new byte[]{1, 2, 3});
+        entityManager.persistAndFlush(photo);
+        entityManager.getEntityManager().createNativeQuery("UPDATE PHOTOS SET " + assignments + " WHERE ID = :id")
+                .setParameter("id", photo.getId()).executeUpdate();
+        entityManager.clear();
+
+        Photo loaded = repository.findById(photo.getId()).orElseThrow(AssertionError::new);
+        IllegalStateException error = assertThrows(IllegalStateException.class, loaded::isReviewed);
+        assertEquals("Photo has invalid review data.", error.getMessage());
+    }
+
+    @Test
+    void ordinaryEntityUpdateCannotOverwriteAReviewSavedAfterLoading() {
+        Photo photo = photo("stale.png", 1, new byte[]{1, 2, 3});
+        entityManager.persistAndFlush(photo);
+        entityManager.getEntityManager().createNativeQuery(
+                "UPDATE PHOTOS SET REVIEW_COMMENT = 'Synthetic review', REVIEWED_BY = 'test-admin', " +
+                "REVIEWED_AT = CURRENT_TIMESTAMP WHERE ID = :id")
+                .setParameter("id", photo.getId()).executeUpdate();
+        photo.setUnitCode("UNIT-03");
+        entityManager.flush();
+        entityManager.clear();
+
+        Photo loaded = repository.findById(photo.getId()).orElseThrow(AssertionError::new);
+        assertTrue(loaded.isReviewed());
+        assertEquals("Synthetic review", loaded.getReviewComment());
+        assertEquals("UNIT-03", loaded.getUnitCode());
+        assertArrayEquals(new byte[]{1, 2, 3}, loaded.getPhotoData());
     }
 
     @Test

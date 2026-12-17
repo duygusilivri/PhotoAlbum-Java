@@ -93,6 +93,20 @@ public class Photo {
     @Column(name = "unit_code", length = 32, columnDefinition = "VARCHAR2(32 CHAR)")
     private String unitCode;
 
+    @Column(name = "learner_id", length = 64, columnDefinition = "VARCHAR2(64 CHAR)")
+    private String learnerId;
+
+    @Column(name = "review_comment", length = 500, updatable = false,
+            columnDefinition = "VARCHAR2(500 CHAR)")
+    private String reviewComment;
+
+    @Column(name = "reviewed_by", length = 255, updatable = false,
+            columnDefinition = "VARCHAR2(255 CHAR)")
+    private String reviewedBy;
+
+    @Column(name = "reviewed_at", updatable = false, columnDefinition = "TIMESTAMP")
+    private LocalDateTime reviewedAt;
+
     // Default constructor
     public Photo() {
         this.id = UUID.randomUUID().toString();
@@ -207,6 +221,43 @@ public class Photo {
 
     public void setUnitCode(String unitCode) {
         this.unitCode = EvidenceTags.normalizeUnitCode(unitCode);
+    }
+
+    public String getLearnerId() {
+        return learnerId;
+    }
+
+    public void setLearnerId(String learnerId) {
+        this.learnerId = learnerId;
+    }
+
+    public String getReviewComment() {
+        return reviewComment;
+    }
+
+    public String getReviewedBy() {
+        return reviewedBy;
+    }
+
+    public LocalDateTime getReviewedAt() {
+        return reviewedAt;
+    }
+
+    public boolean isReviewed() {
+        if (reviewComment == null && reviewedBy == null && reviewedAt == null) {
+            return false;
+        }
+        if (reviewedAt == null || !validReviewText(reviewComment, 500)
+                || !validReviewText(reviewedBy, 255)) {
+            throw new IllegalStateException("Photo has invalid review data.");
+        }
+        return true;
+    }
+
+    private static boolean validReviewText(String value, int maximumLength) {
+        return value != null && value.codePointCount(0, value.length()) <= maximumLength
+                && value.codePoints().anyMatch(codePoint ->
+                !Character.isWhitespace(codePoint) && !Character.isSpaceChar(codePoint));
     }
 
     @Override

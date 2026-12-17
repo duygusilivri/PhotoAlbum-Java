@@ -1,8 +1,9 @@
 # Data Model and Schema Runbook
 
 **Feature**: Evidence Tagging and Moderation Review  
-**Status**: Full-feature design proposed; unit-only P01 foundation implemented and tested
-with H2. No Oracle schema changes or migration/rollback rehearsals executed.
+**Status**: US1 shared mappings/access foundations and preservation checks implemented
+with isolated H2 evidence. Tagging, review submission and filtering remain later stories.
+No Oracle schema changes or migration/rollback rehearsals executed.
 **Decision**: Extend existing Photo; see [research.md](research.md) for the comparison.
 
 ## Existing Entity
@@ -12,22 +13,25 @@ original/stored filename, compatibility path, file size, MIME type, upload times
 dimensions and existing upload-time index unchanged. In particular do not recreate or
 rename the table, change photo IDs, replace BLOB storage or reinterpret `uploadedAt`.
 
-## Unit-Only P01 Stage
+## US1 Shared Foundation Stage
 
-This implemented foundation adds only nullable `Photo.unitCode` / `UNIT_CODE`, not the
-other four proposed fields below. It includes immutable `EvidenceTags`, shared Java 8
-normalization and the five existing native entity projections. No upload tagging API,
-gallery filter, staff unit display, learner field or review behavior is delivered yet.
-Legacy upload constructors remain compatible and leave the unit null; the statistics
-query retains its original twelve-column `Object[]` shape. Do not mark the full-feature
-foundation or stories complete on the strength of this subset.
+The earlier unit-only P01 baseline is now extended with all five nullable mappings
+listed below. Every native Photo projection hydrates the new fields; the statistics
+query retains its original twelve-column `Object[]` shape. Legacy upload constructors
+and service signatures remain compatible and leave all five fields null.
+
+Review columns are read-only to ordinary entity updates. `Photo.isReviewed()` returns
+false only for an all-null triple, true for a complete nonblank bounded triple, and
+throws an integrity error for incomplete/invalid data. There is no review writer yet:
+tests seed synthetic triples directly. No upload tagging API, exact-unit query or
+evidence UI is delivered in US1.
 
 Units trim leading/trailing code points accepted by `Character.isWhitespace` or
 `Character.isSpaceChar`; blank becomes null. Stored case, internal whitespace and
 punctuation are retained. The limit is 32 Unicode code points, not UTF-16 code units;
 overlong input is rejected without truncation. No unit value enters `Photo.toString`.
 
-The mapping explicitly uses `VARCHAR2(32 CHAR)`, independent of session
+The text mappings explicitly use `VARCHAR2(n CHAR)`, independent of session
 `NLS_LENGTH_SEMANTICS`. Oracle's [VARCHAR2 documentation](https://docs.oracle.com/en/database/oracle/oracle-database/21/sqlrf/Data-Types.html#GUID-0DC7FFAA-F03F-4448-8487-F2592496A510)
 defines `CHAR` in database-character-set code points, not bytes. Use an Oracle character
 set supporting the full Unicode range, such as AL32UTF8; a legacy character set is not
@@ -36,45 +40,17 @@ and supplementary-character boundaries on isolated Oracle before release. H2 Ora
 tests cover multibyte BMP storage and native hydration, while Java tests cover
 supplementary-code-point normalization; neither certifies Oracle storage.
 
-### Staged Forward Migration
+Use the [forward migration](#forward-migration-note) and [rollback](#rollback-note)
+procedures below for this five-column expansion (only four additions if the earlier
+unit-only artifact was already deployed). Pause writers, verify a restorable backup,
+rehearse on an isolated copy with `update`/halt-on-error, and preserve the original
+IDs/BLOBs/timestamps across restart. Feature-specific tagging/filter/review journeys
+remain deferred; seed synthetic metadata only for foundation checks.
 
-1. Pause writes for an approved deployment window. Record the deployed artifact, effective
-   configuration, Oracle version/charset/schema, photo count, IDs, BLOB hashes and
-   timestamps. Verify an access-controlled backup restores on an isolated copy.
-2. Both new runtime profiles now default to `update` plus
-   `hibernate.hbm2ddl.halt_on_error=true`. Explicitly set
-   `SPRING_JPA_HIBERNATE_DDL_AUTO=update` for deployment, check all profile/environment/
-   command-line overrides, and reject `create` or `create-drop` against retained data.
-   Keep test `create-drop` isolated.
-3. Rehearse a single new instance on the isolated copy. Hibernate should add only nullable
-   `UNIT_CODE VARCHAR2(32 CHAR)` with no backfill or default. Check `USER_TAB_COLUMNS`
-   (`CHAR_USED`, `CHAR_LENGTH`, `DATA_LENGTH`), boundary inserts and all five native
-   entity projections. Stop on errors or unexpected changes; Oracle DDL may commit
-   independently, so failed startup does not mean schema rollback.
-4. Verify old counts/IDs/BLOBs/metadata/timestamps and null units, retain a synthetic unit
-   across restart with `update`, and exercise legacy gallery/upload/detail/image/delete
-   flows. No UI tagging/filter test is claimed at this foundation stage.
-5. Only after successful rehearsal repeat the approved steps on the target, verify again
-   and resume traffic. Record the outcome without copying sensitive values into logs.
-   If expansion is partial, keep writes paused, inspect/fix the cause and rehearse
-   idempotent restart on another copy; never repair with `create`.
-
-### Staged Rollback
-
-1. Pause writes, stop the new artifact and take a fresh controlled backup.
-2. **Before starting the previous artifact**, set
-   `SPRING_JPA_HIBERNATE_DDL_AUTO=none`; its bundled runtime defaults may still be
-   destructive `create`.
-3. Restore only the previous application, retaining nullable `UNIT_CODE`. Old mappings
-   ignore the column and old uploads leave it null. Verify all legacy flows; deleting a
-   photo also deletes its unit. The old application cannot use unit metadata.
-4. Redeploy only the corrected/rehearsed unit artifact with `update`. There is no automatic
-   contraction: dropping `UNIT_CODE` loses all units and requires separate explicit
-   approval, DBA review and a restorable backup. If expansion damaged old data, restore a
-   verified backup and account for writes lost since that point.
-
-The following sections retain the proposed **full-feature** design and five-column
-runbook. They are not instructions to expand beyond this one-column stage.
+Before any old artifact starts, override DDL with `SPRING_JPA_HIBERNATE_DDL_AUTO=none`.
+Retain the nullable columns; no contraction is automatic or authorized. Old mappings
+ignore unfamiliar fields, but deleting a photo removes its embedded metadata/review.
+Restoring a backup can lose subsequent writes and needs an explicit recovery decision.
 
 ## Additive Fields
 

@@ -5,8 +5,9 @@
 [quickstart.md](quickstart.md).
 
 **Governance**: [Repository constitution](../../.specify/memory/constitution.md).
-Spec and plan remain drafts pending human approval. All tasks below are unstarted;
-generation does not implement the feature, run a migration or grant approval.
+Spec and plan remain drafts pending human approval. T001-T012 are implemented with
+isolated H2/Java 17 evidence recorded in [quickstart.md](quickstart.md); later tasks
+remain unstarted. Java 8/Oracle release gates and human approvals remain pending.
 
 **Execution authority**: Use this checklist during implementation. Its T001-T041 IDs
 are scoped to this file, not the earlier 24 planning-task IDs in `plan.md`.
@@ -27,7 +28,7 @@ Run Maven suites serially in one checkout; isolate all runtime/database fixtures
 
 **Goal**: Establish a reproducible baseline without changing application behaviour.
 
-- [ ] T001 Record `mvn --version` and `mvn test` results and the five existing URL contracts in `specs\001-evidence-tagging-review\quickstart.md`; identify the actual JDK, isolated H2 test profile, Oracle/browser availability and missing capabilities without installing dependencies or claiming Java 8/Oracle coverage from the existing context test.
+- [x] T001 Record `mvn --version` and `mvn test` results and the five existing URL contracts in `specs\001-evidence-tagging-review\quickstart.md`; identify the actual JDK, isolated H2 test profile, Oracle/browser availability and missing capabilities without installing dependencies or claiming Java 8/Oracle coverage from the existing context test.
 
 **Checkpoint**: Baseline is recorded and understood. A pre-existing failure is reported
 explicitly rather than silently treated as a successful baseline.
@@ -37,13 +38,13 @@ explicitly rather than silently treated as a successful baseline.
 **Goal**: Establish safe persistence and staff-only boundaries before any story changes.
 Depends on Phase 1; complete T002-T008 before starting a story.
 
-- [ ] T002 [P] Replace runtime `ddl-auto=create` with `update` and enable `spring.jpa.properties.hibernate.hbm2ddl.halt_on_error=true` in `src\main\resources\application.properties` and `src\main\resources\application-docker.properties`; retain isolated test `create-drop` in `src\test\resources\application-test.properties` and follow the existing backup/rollback runbook rather than running DDL now.
-- [ ] T003 [P] Add JPA hydration and legacy-null-state tests in `src\test\java\com\photoalbum\PhotoRepositoryTests.java` using the test profile; cover all five Photo-returning native queries, original bytes/metadata/IDs and the unchanged `findPhotosWithStatistics` array shape, plus complete versus partial review triples.
-- [ ] T004 Add nullable `learnerId` (64), `unitCode` (32), `reviewComment` (500), `reviewedBy` (255) and UTC `reviewedAt` mappings to `src\main\java\com\photoalbum\model\Photo.java` per `data-model.md`; mark review columns `updatable=false`, derive state from a valid complete triple and surface partial triples as integrity errors without changing existing fields or upload timestamps.
-- [ ] T005 Extend the explicit column lists in `findAllOrderByUploadedAtDesc`, `findPhotosUploadedBefore`, `findPhotosUploadedAfter`, `findPhotosByUploadMonth` and `findPhotosWithPagination` in `src\main\java\com\photoalbum\repository\PhotoRepository.java` with all five new columns; preserve ordering, Oracle SQL, pagination/navigation and statistics shape, and make T003 pass.
-- [ ] T006 [P] Add real-filter-chain access/CSRF tests in `src\test\java\com\photoalbum\PhotoWebTests.java` using `@SpringBootTest`, `@AutoConfigureMockMvc` and synthetic Basic credentials; cover public original GETs, ADMIN-only presence of `unitCode` including blank, review POST denials, token rejection before authentication and unchanged upload/delete token exemptions without adding `spring-security-test`.
-- [ ] T007 Extend `src\main\java\com\photoalbum\config\SecurityConfig.java` with ADMIN matchers for the filter parameter and new review POST and a `CookieCsrfTokenRepository` matcher protecting only review POSTs; preserve stateless HTTP Basic, environment-sourced credentials and existing upload/delete authentication, and make T006 pass.
-- [ ] T008 Add server-derived `canViewEvidence` model flags and `Cache-Control: private, no-store` plus `Vary: Authorization, Cookie` handling to `src\main\java\com\photoalbum\controller\HomeController.java` and `src\main\java\com\photoalbum\controller\DetailController.java`; never trust a request flag or serialize Photo wholesale, and extend `src\test\java\com\photoalbum\PhotoWebTests.java` for the shared privacy/cache boundary.
+- [x] T002 [P] Replace runtime `ddl-auto=create` with `update` and enable `spring.jpa.properties.hibernate.hbm2ddl.halt_on_error=true` in `src\main\resources\application.properties` and `src\main\resources\application-docker.properties`; retain isolated test `create-drop` in `src\test\resources\application-test.properties` and follow the existing backup/rollback runbook rather than running DDL now.
+- [x] T003 [P] Add JPA hydration and legacy-null-state tests in `src\test\java\com\photoalbum\PhotoRepositoryTests.java` using the test profile; cover all five Photo-returning native queries, original bytes/metadata/IDs and the unchanged `findPhotosWithStatistics` array shape, plus complete versus partial review triples.
+- [x] T004 Add nullable `learnerId` (64), `unitCode` (32), `reviewComment` (500), `reviewedBy` (255) and UTC `reviewedAt` mappings to `src\main\java\com\photoalbum\model\Photo.java` per `data-model.md`; mark review columns `updatable=false`, derive state from a valid complete triple and surface partial triples as integrity errors without changing existing fields or upload timestamps.
+- [x] T005 Extend the explicit column lists in `findAllOrderByUploadedAtDesc`, `findPhotosUploadedBefore`, `findPhotosUploadedAfter`, `findPhotosByUploadMonth` and `findPhotosWithPagination` in `src\main\java\com\photoalbum\repository\PhotoRepository.java` with all five new columns; preserve ordering, Oracle SQL, pagination/navigation and statistics shape, and make T003 pass.
+- [x] T006 [P] Add real-filter-chain access/CSRF tests in `src\test\java\com\photoalbum\PhotoWebTests.java` using `@SpringBootTest`, `@AutoConfigureMockMvc` and synthetic Basic credentials; cover public original GETs, ADMIN-only presence of `unitCode` including blank, review POST denials, token rejection before authentication and unchanged upload/delete token exemptions without adding `spring-security-test`.
+- [x] T007 Extend `src\main\java\com\photoalbum\config\SecurityConfig.java` with ADMIN matchers for the filter parameter and new review POST and a `CookieCsrfTokenRepository` matcher protecting only review POSTs; preserve stateless HTTP Basic, environment-sourced credentials and existing upload/delete authentication, and make T006 pass.
+- [x] T008 Add server-derived `canViewEvidence` model flags and `Cache-Control: private, no-store` plus `Vary: Authorization, Cookie` handling for `src\main\java\com\photoalbum\controller\HomeController.java` and `src\main\java\com\photoalbum\controller\DetailController.java`; never trust a request flag or serialize Photo wholesale, and extend `src\test\java\com\photoalbum\PhotoWebTests.java` for the shared privacy/cache boundary. Implemented once in shared `EvidenceViewAdvice`, scoped to those two controllers.
 
 **Ordering**: T002, T003 and T006 can be authored independently. T004 precedes T005;
 T003 passes after T004-T005. T007 follows its T006 tests. T008 follows T007 and
@@ -66,13 +67,13 @@ isolated fixture to test deletion without depending on US3.
 
 ### Tests
 
-- [ ] T009 [P] [US1] Add untagged-upload and delete service regression cases in `src\test\java\com\photoalbum\PhotoServiceImplTests.java`; cover existing file validation, persisted BLOB/UUID/original metadata, failed-file outcomes, missing deletion and propagated delete failure without requiring new tags or reviews.
-- [ ] T010 [P] [US1] Extend `src\test\java\com\photoalbum\PhotoWebTests.java` with the five original URL/method contracts, current upload JSON keys and per-file outcomes, original detail/global navigation, missing-detail redirect, missing-image 404 and delete redirect/flash feedback for authenticated and anonymous callers.
+- [x] T009 [P] [US1] Add untagged-upload and delete service regression cases in `src\test\java\com\photoalbum\PhotoServiceImplTests.java`; cover existing file validation, persisted BLOB/UUID/original metadata, failed-file outcomes, missing deletion and propagated delete failure without requiring new tags or reviews.
+- [x] T010 [P] [US1] Extend `src\test\java\com\photoalbum\PhotoWebTests.java` with the five original URL/method contracts, current upload JSON keys and per-file outcomes, original detail/global navigation, missing-detail redirect, missing-image 404 and delete redirect/flash feedback for authenticated and anonymous callers.
 
 ### Integration
 
-- [ ] T011 [US1] Add committed deletion/rollback and replacement-upload integration cases in `src\test\java\com\photoalbum\PhotoRepositoryTests.java` and `src\test\java\com\photoalbum\PhotoReviewConcurrencyTests.java`; prove deleting a seeded reviewed row removes its triple, rollback preserves a surviving row/review and a same-filename/content upload has a fresh UUID/null review, repairing only foundation-caused regressions in `src\main\java\com\photoalbum\service\impl\PhotoServiceImpl.java` or `src\main\java\com\photoalbum\controller\DetailController.java`.
-- [ ] T012 [US1] Run `mvn "-Dtest=PhotoServiceImplTests,PhotoRepositoryTests,PhotoReviewConcurrencyTests,PhotoWebTests,PhotoAlbumApplicationTests" test` and record the US1 URL/lifecycle results in `specs\001-evidence-tagging-review\quickstart.md`; retain old service signatures, per-file transaction boundaries and existing production code where the regression checks already pass.
+- [x] T011 [US1] Add committed deletion/rollback and replacement-upload integration cases in `src\test\java\com\photoalbum\PhotoRepositoryTests.java` and `src\test\java\com\photoalbum\PhotoReviewConcurrencyTests.java`; prove deleting a seeded reviewed row removes its triple, rollback preserves a surviving row/review and a same-filename/content upload has a fresh UUID/null review, repairing only foundation-caused regressions in `src\main\java\com\photoalbum\service\impl\PhotoServiceImpl.java` or `src\main\java\com\photoalbum\controller\DetailController.java`.
+- [x] T012 [US1] Run `mvn "-Dtest=PhotoServiceImplTests,PhotoRepositoryTests,PhotoReviewConcurrencyTests,PhotoWebTests,PhotoAlbumApplicationTests" test` and record the US1 URL/lifecycle results in `specs\001-evidence-tagging-review\quickstart.md`; retain old service signatures, per-file transaction boundaries and existing production code where the regression checks already pass.
 
 **Checkpoint**: US1 passes independently. Tags, filtering or a completed review are
 never prerequisites for old flows. This is the suggested preservation MVP, not delivery
