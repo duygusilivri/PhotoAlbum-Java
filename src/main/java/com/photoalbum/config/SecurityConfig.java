@@ -12,6 +12,11 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
+import org.springframework.security.web.util.matcher.AndRequestMatcher;
+import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
+import org.springframework.security.web.util.matcher.OrRequestMatcher;
+import org.springframework.security.web.util.matcher.RequestMatcher;
 
 /**
  * Security configuration.
@@ -44,14 +49,21 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+        RequestMatcher reviewPost = new AntPathRequestMatcher("/detail/*/review", "POST");
+        RequestMatcher staffGallery = new AndRequestMatcher(
+                new OrRequestMatcher(new AntPathRequestMatcher("/", "GET"),
+                        new AntPathRequestMatcher("/", "HEAD")),
+                request -> request.getParameterMap().containsKey("unitCode"));
         http
-            // Stateless HTTP Basic auth: credentials are sent per request, so a
-            // session-based CSRF token is not applicable. CSRF is disabled to
-            // keep this security fix minimal without breaking the JSON upload API.
-            .csrf().disable()
+            // Protect only the new review command; legacy writes retain their contract.
+            .csrf()
+                .csrfTokenRepository(new CookieCsrfTokenRepository())
+                .requireCsrfProtectionMatcher(reviewPost)
+            .and()
             .sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS)
             .and()
             .authorizeRequests()
+                .requestMatchers(staffGallery, reviewPost).hasRole("ADMIN")
                 // Default deny for state-changing operations (CWE-862 / CWE-306).
                 .antMatchers(HttpMethod.POST, "/upload", "/detail/*/delete").authenticated()
                 // Public, read-only photo gallery.

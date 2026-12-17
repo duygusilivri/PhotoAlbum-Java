@@ -4,19 +4,30 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.photoalbum.model.Photo;
 import com.photoalbum.repository.PhotoRepository;
+import com.photoalbum.service.PhotoService;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.AfterEach;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.mock.mockito.SpyBean;
+import org.springframework.dao.DataAccessResourceFailureException;
 import org.springframework.http.HttpHeaders;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.mock.web.MockMultipartFile;
+import org.springframework.security.core.userdetails.User;
+import org.springframework.security.provisioning.InMemoryUserDetailsManager;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.web.csrf.CsrfToken;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.imageio.ImageIO;
+import javax.servlet.http.Cookie;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayOutputStream;
 import java.nio.charset.StandardCharsets;
@@ -25,6 +36,7 @@ import java.util.Base64;
 
 import static org.hamcrest.Matchers.*;
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.doThrow;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
@@ -41,13 +53,134 @@ class PhotoWebTests {
     private PhotoRepository repository;
 
     @Autowired
+    private JdbcTemplate jdbc;
+
+    @Autowired
     private ObjectMapper objectMapper;
+
+    @SpyBean
+    private PhotoService photoService;
 
     @Value("${app.admin.username}")
     private String adminUsername;
 
     @Value("${app.admin.password}")
     private String adminPassword;
+
+    @Autowired
+    private InMemoryUserDetailsManager users;
+
+    @Autowired
+    private PasswordEncoder passwordEncoder;
+
+    @BeforeEach
+    void addSyntheticNonAdmin() {
+        users.createUser(User.withUsername("test-reader")
+                .password(passwordEncoder.encode("synthetic-reader-password")).roles("READER").build());
+    }
+
+    @AfterEach
+    void removeSyntheticNonAdmin() {
+        users.deleteUser("test-reader");
+    }
+
+    @Test
+    void filterParameterPresenceRequiresAdminEvenWhenBlank() throws Exception {
+        for (String unit : new String[]{"", " ", "UNIT-03"}) {
+            mvc.perform(get("/").param("unitCode", unit))
+                    .andExpect(status().isUnauthorized());
+            mvc.perform(head("/").param("unitCode", unit))
+                    .andExpect(status().isUnauthorized());
+            mvc.perform(get("/").param("unitCode", unit)
+                            .header(HttpHeaders.AUTHORIZATION, basic(adminUsername, "wrong-test-password")))
+                    .andExpect(status().isUnauthorized());
+        }
+        mvc.perform(get("/").param("unitCode", "")
+                        .header(HttpHeaders.AUTHORIZATION, basic(adminUsername, adminPassword)))
+                .andExpect(status().isOk())
+                .andExpect(model().attribute("canViewEvidence", true));
+    }
+
+    @Test
+    void evidenceVisibilityAndCachePolicyAreServerDerived() throws Exception {
+        Photo photo = savePhoto("private.png", 1);
+        photo.setUnitCode("SYNTHETIC-PRIVATE-UNIT");
+        photo.setLearnerId("SYNTHETIC-PRIVATE-ID");
+        repository.saveAndFlush(photo);
+        jdbc.update("UPDATE PHOTOS SET REVIEW_COMMENT = ?, REVIEWED_BY = ?, REVIEWED_AT = CURRENT_TIMESTAMP " +
+                        "WHERE ID = ?", "SYNTHETIC-PRIVATE-REVIEW", "SYNTHETIC-PRIVATE-REVIEWER", photo.getId());
+        for (String path : new String[]{"/", "/detail/" + photo.getId()}) {
+            mvc.perform(get(path).param("canViewEvidence", "true"))
+                    .andExpect(status().isOk())
+                    .andExpect(model().attribute("canViewEvidence", false))
+                    .andExpect(header().string(HttpHeaders.CACHE_CONTROL, "private, no-store"))
+                    .andExpect(header().stringValues(HttpHeaders.VARY, "Authorization", "Cookie"))
+                    .andExpect(content().string(not(containsString("SYNTHETIC-PRIVATE"))));
+            mvc.perform(get(path)
+                            .header(HttpHeaders.AUTHORIZATION, basic(adminUsername, adminPassword)))
+                    .andExpect(status().isOk())
+                    .andExpect(model().attribute("canViewEvidence", true))
+                    .andExpect(header().string(HttpHeaders.CACHE_CONTROL, "private, no-store"))
+                    .andExpect(header().stringValues(HttpHeaders.VARY, "Authorization", "Cookie"));
+        }
+        MvcResult image = mvc.perform(get("/photo/{id}", photo.getId()))
+                .andExpect(status().isOk())
+                .andExpect(content().bytes(photo.getPhotoData()))
+                .andReturn();
+        for (String name : image.getResponse().getHeaderNames()) {
+            for (String value : image.getResponse().getHeaders(name)) {
+                assertFalse(value.contains("SYNTHETIC-PRIVATE"));
+            }
+        }
+    }
+
+    @Test
+    void authenticatedNonAdminCannotFilterReviewOrObtainEvidenceVisibility() throws Exception {
+        String authorization = basic("test-reader", "synthetic-reader-password");
+        mvc.perform(get("/").header(HttpHeaders.AUTHORIZATION, authorization))
+                .andExpect(status().isOk())
+                .andExpect(model().attribute("canViewEvidence", false));
+        mvc.perform(get("/").param("unitCode", "")
+                        .header(HttpHeaders.AUTHORIZATION, authorization))
+                .andExpect(status().isForbidden());
+
+        MvcResult page = mvc.perform(get("/")).andReturn();
+        CsrfToken token = (CsrfToken) page.getRequest().getAttribute(CsrfToken.class.getName());
+        Cookie cookie = page.getResponse().getCookie("XSRF-TOKEN");
+        assertNotNull(token);
+        assertNotNull(cookie);
+        mvc.perform(post("/detail/missing/review").cookie(cookie)
+                        .param(token.getParameterName(), token.getToken())
+                        .header(HttpHeaders.AUTHORIZATION, authorization))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void reviewCsrfRunsBeforeAuthenticationButLegacyWritesRemainExempt() throws Exception {
+        mvc.perform(post("/detail/missing/review"))
+                .andExpect(status().isForbidden());
+        mvc.perform(post("/detail/missing/review")
+                        .header(HttpHeaders.AUTHORIZATION, basic(adminUsername, adminPassword)))
+                .andExpect(status().isForbidden());
+
+        MvcResult page = mvc.perform(get("/")).andReturn();
+        CsrfToken token = (CsrfToken) page.getRequest().getAttribute(CsrfToken.class.getName());
+        Cookie cookie = page.getResponse().getCookie("XSRF-TOKEN");
+        assertNotNull(token);
+        assertNotNull(cookie);
+        mvc.perform(post("/detail/missing/review").cookie(cookie)
+                        .param(token.getParameterName(), "invalid-token")
+                        .header(HttpHeaders.AUTHORIZATION, basic(adminUsername, adminPassword)))
+                .andExpect(status().isForbidden());
+        mvc.perform(post("/detail/missing/review").cookie(cookie)
+                        .param(token.getParameterName(), token.getToken()))
+                .andExpect(status().isUnauthorized());
+        // A valid administrator request passes security; US3 will supply the handler.
+        mvc.perform(post("/detail/missing/review").cookie(cookie)
+                        .param(token.getParameterName(), token.getToken())
+                        .header(HttpHeaders.AUTHORIZATION, basic(adminUsername, adminPassword)))
+                .andExpect(status().isNotFound());
+    }
 
     @Test
     void publicGalleryKeepsNewestFirstOrderAndOriginalLinks() throws Exception {
@@ -184,6 +317,21 @@ class PhotoWebTests {
                 .andExpect(status().isFound())
                 .andExpect(redirectedUrl("/"))
                 .andExpect(flash().attribute("errorMessage", "Photo not found"));
+    }
+
+    @Test
+    void failedDeletionKeepsThePhotoAndGenericRedirectFeedback() throws Exception {
+        Photo photo = savePhoto("retained.png", 1);
+        doThrow(new DataAccessResourceFailureException("Synthetic failure"))
+                .when(photoService).deletePhoto(photo.getId());
+
+        mvc.perform(post("/detail/{id}/delete", photo.getId())
+                        .header(HttpHeaders.AUTHORIZATION, basic(adminUsername, adminPassword)))
+                .andExpect(status().isFound())
+                .andExpect(redirectedUrl("/"))
+                .andExpect(flash().attribute("errorMessage", "Failed to delete photo. Please try again."));
+
+        assertTrue(repository.existsById(photo.getId()));
     }
 
     private Photo savePhoto(String filename, int day) throws Exception {

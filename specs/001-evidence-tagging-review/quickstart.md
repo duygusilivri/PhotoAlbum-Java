@@ -1,6 +1,6 @@
 # Implementation and Validation Quickstart
 
-**Status**: Future implementation/release procedure, not completed feature validation.  
+**Status**: US1/shared foundations implemented; later stories and release gates pending.
 **Branch**: `001-evidence-tagging-review`  
 **Plan**: [plan.md](plan.md)  
 **Migration/rollback**: [data-model.md](data-model.md)
@@ -8,8 +8,8 @@
 ## 1. Before Implementation
 
 Obtain human review of the spec and plan before merge. Reuse Boot 2.7.18/Java 8 and
-existing Maven/JPA/Thymeleaf; do not provision external services. The plan contains the
-unchecked work and JUnit cases; this planning step does not implement them.
+existing Maven/JPA/Thymeleaf; do not provision external services. The task checklist
+records completed US1 work separately from the remaining stories.
 
 Use the existing environment credential names:
 `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD`,
@@ -19,7 +19,55 @@ Enter secrets privately into the environment/local ignored `.env`; do not put re
 values in source, shell transcripts, URLs, tests or PR notes.
 
 Do not launch a current artifact against retained evidence until the schema runbook's
-DDL safeguards are applied: both current runtime profiles specify destructive `create`.
+DDL safeguards are applied: current runtime profiles use `update`/halt-on-error, but
+environment/profile overrides and old artifacts may still specify destructive `create`.
+
+## US1 Execution Evidence (2026-12-17)
+
+Scope: tasks T001-T012 only, building on the existing unit-only P01 baseline.
+No tagging/filter/review UI or review command is implemented. Spec, plan and PR human
+approval remain pending; these checks do not authorize deployment or merge.
+
+| Check | Result |
+|-------|--------|
+| `mvn --version` | Maven 3.6.3; Microsoft Java 17.0.21.1 on Windows 11; Java 8 source/target retained |
+| `mvn -q test` before changes | Exit 0; 29 tests, 0 failures/errors/skips |
+| New repository/MVC tests before mappings | Expected exit 1 during compilation: missing learner/review accessors and `isReviewed`; no tests executed |
+| `mvn -q "-Dtest=PhotoRepositoryTests,PhotoWebTests" test` after foundation implementation | Exit 0; 31 tests, 0 failures/errors/skips |
+| `mvn -q "-Dtest=PhotoServiceImplTests,PhotoRepositoryTests,PhotoReviewConcurrencyTests,PhotoWebTests,PhotoAlbumApplicationTests" test` | Exit 0; 44 tests, 0 failures/errors/skips |
+| Final `mvn -q test` | Exit 0; 53 tests, 0 failures/errors/skips, including the original context test and 9 normalization tests |
+
+All runs use the `test` profile, process-local H2 Oracle-mode databases and synthetic
+test credentials; no runtime/shared Oracle schema was accessed. The baseline emits
+an H2 database-already-closed shutdown warning; no test fails as a result.
+
+Preserved URL contracts: public `GET /` remains newest-first; public
+`GET /detail/{id}` keeps original metadata/global navigation and redirects missing IDs;
+public `GET /photo/{id}` returns original bytes/type/compatibility headers or 404;
+authenticated `POST /upload` keeps multipart `files`, seven legacy photo JSON keys,
+per-file mixed results and no CSRF requirement; authenticated `POST /detail/{id}/delete`
+keeps redirect/flash feedback and no CSRF requirement. Anonymous/invalid writes remain
+challenged. No existing service signature or transaction boundary changed.
+
+Foundation checks cover all five native entity projections, legacy nulls, unchanged
+statistics, complete versus invalid review triples and stale entity-update protection.
+Real-filter-chain tests cover parameter-presence ADMIN restrictions, server-derived
+visibility, private/no-store/Vary headers, cookie CSRF validation before authentication,
+non-admin denial, and absence of evidence tags from anonymous HTML. A valid review
+request reaches 404 because US3's handler is intentionally absent.
+
+US1 lifecycle tests commit fixture inserts/deletes outside a test-wide rollback,
+roll back a flushed deletion on a propagated synthetic failure, preserve bytes/review
+on the surviving row, and prove same-file re-upload receives a fresh UUID/null metadata.
+They seed review columns directly; concurrent first-review arbitration remains US3 work.
+Cleanup targets only fixture-owned IDs.
+
+Java 8 is not installed in the available Microsoft JDK directory; Maven runs on Java 17.
+Docker is unavailable on PATH and no isolated Oracle endpoint is supplied, so Java 8
+runtime and Oracle expansion/restart/rollback/locking evidence remain blocked release
+gates. Browser canvas is available but was not launched: no UI changed in US1.
+No WCAG conformance is claimed from MVC assertions; later UI stories require
+rendered browser/keyboard verification.
 
 ## 2. Canonical and Focused JUnit Commands
 

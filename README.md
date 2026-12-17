@@ -89,25 +89,28 @@ The application uses Spring Data JPA with Hibernate for automatic schema managem
 3. **Retained Data**: Back up and rehearse schema changes on an isolated copy before
    deployment. Automatic DDL is not a migration or rollback guarantee
 
-### Unit-Code Foundation Rollout
+### Evidence Foundation Rollout
 
-The current stage adds only nullable `UNIT_CODE` (`VARCHAR2(32 CHAR)`) and shared
-Unicode-aware normalization. Existing rows remain untagged; IDs, BLOBs, metadata and
-timestamps are unchanged. Unit-tagged uploads, gallery filtering, learner fields and
-reviews are not yet delivered.
+The US1 shared foundation adds nullable learner/unit and review columns to `PHOTOS`.
+Existing rows remain untagged and Unreviewed; IDs, BLOBs, original metadata and upload
+timestamps are unchanged. Upload tagging, filtering, review submission and evidence UI
+remain later stories. Ordinary entity updates cannot overwrite the review triple.
+Gallery/detail visibility flags are server-derived; those responses are private and
+not stored by caches. New review POSTs require ADMIN and cookie-backed CSRF, while
+legacy upload/delete requests retain their authentication and token exemptions.
 
-Follow the [staged migration and rollback runbook](specs/001-evidence-tagging-review/data-model.md#unit-only-p01-stage)
+Follow the [migration and rollback runbook](specs/001-evidence-tagging-review/data-model.md#forward-migration-note)
 before using retained data. Pause writes, verify a restorable backup, inspect effective
 settings for destructive overrides, and rehearse expansion/restart with one application
 instance and `SPRING_JPA_HIBERNATE_DDL_AUTO=update`. Verify the Oracle character set
-(AL32UTF8 for the full Unicode range), `CHAR` length semantics and 32-code-point
+(AL32UTF8 for the full Unicode range), `CHAR` length semantics and documented code-point
 boundaries, including supplementary characters; H2 tests do not certify Oracle storage.
 
 For an **old-artifact rollback**, stop the new application and set
 `SPRING_JPA_HIBERNATE_DDL_AUTO=none` **before** starting the old artifact: its bundled
-`create` default can destroy photos. Retain the nullable column, verify legacy flows,
+`create` default can destroy photos. Retain the nullable columns, verify legacy flows,
 and do not drop columns automatically. An old-code delete also removes that photo's
-unit; restoring a backup may lose writes since the restore point.
+evidence metadata/review; restoring a backup may lose writes since the restore point.
 
 ### Database Schema
 
@@ -124,7 +127,11 @@ The application creates the following table structure in Oracle:
 - `WIDTH` (NUMBER, Nullable)
 - `HEIGHT` (NUMBER, Nullable)
 - `PHOTO_DATA` (BLOB, Not Null)
-- `UNIT_CODE` (VARCHAR2(32 CHAR), Nullable; unit-only foundation)
+- `UNIT_CODE` (VARCHAR2(32 CHAR), Nullable)
+- `LEARNER_ID` (VARCHAR2(64 CHAR), Nullable; pseudonymous ID only)
+- `REVIEW_COMMENT` (VARCHAR2(500 CHAR), Nullable; excluded from ordinary entity updates)
+- `REVIEWED_BY` (VARCHAR2(255 CHAR), Nullable; excluded from ordinary entity updates)
+- `REVIEWED_AT` (TIMESTAMP, Nullable; UTC convention, excluded from ordinary entity updates)
 
 #### Indexes
 - `IDX_PHOTOS_UPLOADED_AT` (Index on UPLOADED_AT for chronological queries)
