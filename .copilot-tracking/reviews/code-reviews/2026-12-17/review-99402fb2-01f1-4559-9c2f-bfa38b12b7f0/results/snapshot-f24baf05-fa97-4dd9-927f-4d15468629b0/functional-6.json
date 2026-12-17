@@ -1,0 +1,44 @@
+{
+  "reviewId": "review-99402fb2-01f1-4559-9c2f-bfa38b12b7f0",
+  "summary": "Reviewed proposed legacy compatibility, tagged upload, review lifecycle, and filter contracts; no runtime behavior delivered in this snapshot.",
+  "findings": [
+    {
+      "criterion": "Spec REQ-001 and REQ-018; web contract requires authoritative filtered results and independent per-file results.",
+      "consequence": "A successful save followed by a failed gallery GET can leave stale cards presented as current or misreport the upload as failed, prompting a duplicate retry.",
+      "claim": "The filtered upload contract does not define a failed refresh after files have already been saved.",
+      "severity": "Medium",
+      "remediation": "Keep the actual per-file outcome, explicitly mark that the gallery could not refresh, retain the filter and offer a retry that only refreshes. Add a committed-upload/failed-GET acceptance case.",
+      "id": "filter-refresh-outcome",
+      "anchors": [
+        {
+          "fileId": "file-6",
+          "startLine": 79,
+          "endLine": 83,
+          "hunkId": "file-6-h1",
+          "side": "new"
+        }
+      ]
+    }
+  ],
+  "coverage": {
+    "notApplicable": null,
+    "hunkIds": [
+      "file-6-h1",
+      "file-7-h1",
+      "file-11-h1"
+    ],
+    "fileIds": [
+      "file-6",
+      "file-7",
+      "file-11"
+    ]
+  },
+  "snapshotId": "snapshot-f24baf05-fa97-4dd9-927f-4d15468629b0",
+  "limitations": [],
+  "workItemId": "functional-6",
+  "execution": "completed",
+  "observations": [
+    "Partial: legacy preservation, tagged upload, private filtering, one-review lifecycle and error handling are described only. The post-upload refresh error contract is incomplete."
+  ],
+  "schemaVersion": 1
+}

@@ -1,0 +1,26 @@
+{
+  "findings": [],
+  "observations": [
+    "WCAG 2.2 criteria 2.1.1, 2.4.7, 3.3.1, 3.3.2 and 4.1.3 reviewed as design requirements. Browser, accessibility-tree and assistive-technology behavior were not assessed."
+  ],
+  "reviewId": "review-99402fb2-01f1-4559-9c2f-bfa38b12b7f0",
+  "limitations": [],
+  "workItemId": "accessibility-9",
+  "schemaVersion": 1,
+  "execution": "completed",
+  "coverage": {
+    "hunkIds": [
+      "file-6-h1",
+      "file-7-h1",
+      "file-11-h1"
+    ],
+    "notApplicable": null,
+    "fileIds": [
+      "file-6",
+      "file-7",
+      "file-11"
+    ]
+  },
+  "snapshotId": "snapshot-f24baf05-fa97-4dd9-927f-4d15468629b0",
+  "summary": "Static WCAG 2.2 AA design review: labeled controls, a keyboard file picker, focus, associated errors, live feedback and non-color state are planned."
+}

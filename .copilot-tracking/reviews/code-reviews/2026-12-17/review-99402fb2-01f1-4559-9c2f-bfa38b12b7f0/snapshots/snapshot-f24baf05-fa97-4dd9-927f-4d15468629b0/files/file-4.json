@@ -1,0 +1,1379 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "snapshot-f24baf05-fa97-4dd9-927f-4d15468629b0",
+  "fileId": "file-4",
+  "lines": [
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 1,
+      "text": "metadata:"
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 2,
+      "text": "  generated: \"2026-12-16\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 3,
+      "text": "  source_plan: \"specs/001-evidence-tagging-review/plan.md\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 4,
+      "text": "  target_tasks: \"specs/001-evidence-tagging-review/tasks.md\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 5,
+      "text": "  phase_basis: \"Plan phases/items; execution phases and local task IDs are in tasks.md.\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 6,
+      "text": "summary:"
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 7,
+      "text": "  total_plan_items: 12"
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 8,
+      "text": "  covered_plan_items: 12"
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 9,
+      "text": "  missing_plan_items: 0"
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 10,
+      "text": "  coverage_percentage: 100.0"
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 11,
+      "text": "  total_tasks_generated: 41"
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 12,
+      "text": "  orphan_tasks: 0"
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 13,
+      "text": "phases:"
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 14,
+      "text": "  - phase_id: \"Phase-1\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 15,
+      "text": "    phase_name: \"Setup and Preservation\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 16,
+      "text": "    items:"
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 17,
+      "text": "      - item_id: \"1.1\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 18,
+      "text": "        description: \"Characterise existing contracts\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 19,
+      "text": "        tasks:"
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 20,
+      "text": "          - task_id: \"T001\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 21,
+      "text": "            description: \"Record baseline, environment and original URL contracts\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 22,
+      "text": "          - task_id: \"T010\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 23,
+      "text": "            description: \"Add legacy MVC contract tests\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 24,
+      "text": "      - item_id: \"1.2\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 25,
+      "text": "        description: \"Make JPA expansion non-destructive\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 26,
+      "text": "        tasks:"
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 27,
+      "text": "          - task_id: \"T002\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 28,
+      "text": "            description: \"Use runtime update and fail on DDL error\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 29,
+      "text": "          - task_id: \"T035\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 30,
+      "text": "            description: \"Rehearse and record isolated Oracle migration/restart/rollback\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 31,
+      "text": "  - phase_id: \"Phase-2\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 32,
+      "text": "    phase_name: \"Foundational Data and Access Boundaries\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 33,
+      "text": "    items:"
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 34,
+      "text": "      - item_id: \"2.1\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 35,
+      "text": "        description: \"Extend existing aggregate and repository\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 36,
+      "text": "        tasks:"
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 37,
+      "text": "          - task_id: \"T003\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 38,
+      "text": "            description: \"Test native hydration and review-state invariants\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 39,
+      "text": "          - task_id: \"T004\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 40,
+      "text": "            description: \"Add nullable Photo fields and derived review state\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 41,
+      "text": "          - task_id: \"T005\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 42,
+      "text": "            description: \"Update five native projections without changing old contracts\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 43,
+      "text": "      - item_id: \"2.2\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 44,
+      "text": "        description: \"Enforce staff access at server boundary\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 45,
+      "text": "        tasks:"
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 46,
+      "text": "          - task_id: \"T006\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 47,
+      "text": "            description: \"Test real HTTP Basic and review-only CSRF boundaries\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 48,
+      "text": "          - task_id: \"T007\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 49,
+      "text": "            description: \"Add ADMIN matchers and scoped cookie CSRF protection\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 50,
+      "text": "          - task_id: \"T008\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 51,
+      "text": "            description: \"Add trusted staff model flags and private cache boundaries\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 52,
+      "text": "  - phase_id: \"Phase-3\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 53,
+      "text": "    phase_name: \"US1 - Preserve Existing Photo Journeys\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 54,
+      "text": "    items:"
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 55,
+      "text": "      - item_id: \"3.1\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 56,
+      "text": "        description: \"Preserve service and deletion semantics\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 57,
+      "text": "        tasks:"
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 58,
+      "text": "          - task_id: \"T009\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 59,
+      "text": "            description: \"Test untagged service upload and delete outcomes\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 60,
+      "text": "          - task_id: \"T011\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 61,
+      "text": "            description: \"Prove reviewed deletion, rollback and new-upload lifecycle\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 62,
+      "text": "          - task_id: \"T012\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 63,
+      "text": "            description: \"Run and record the independent US1 preservation checkpoint\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 64,
+      "text": "  - phase_id: \"Phase-4\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 65,
+      "text": "    phase_name: \"US2 - Tag Coursework Evidence\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 66,
+      "text": "    items:"
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 67,
+      "text": "      - item_id: \"4.1\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 68,
+      "text": "        description: \"Validate once per request and persist per successful file\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 69,
+      "text": "        tasks:"
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 70,
+      "text": "          - task_id: \"T013\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 71,
+      "text": "            description: \"Test tag boundaries and direct-service validation\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 72,
+      "text": "          - task_id: \"T015\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 73,
+      "text": "            description: \"Add shared immutable EvidenceTags normalisation\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 74,
+      "text": "          - task_id: \"T016\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 75,
+      "text": "            description: \"Add compatible tagged service overload\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 76,
+      "text": "          - task_id: \"T017\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 77,
+      "text": "            description: \"Add controller preflight and explicit upload response mapping\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 78,
+      "text": "      - item_id: \"4.2\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 79,
+      "text": "        description: \"Extend existing upload/detail presentation safely\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 80,
+      "text": "        tasks:"
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 81,
+      "text": "          - task_id: \"T014\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 82,
+      "text": "            description: \"Test upload associations, escaping and anonymous non-disclosure\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 83,
+      "text": "          - task_id: \"T018\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 84,
+      "text": "            description: \"Add private tag fields, safe DOM and keyboard picker\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 85,
+      "text": "          - task_id: \"T019\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 86,
+      "text": "            description: \"Run and record independent tagged-upload acceptance\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 87,
+      "text": "  - phase_id: \"Phase-5\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 88,
+      "text": "    phase_name: \"US3 - Record a Single Moderation Review\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 89,
+      "text": "    items:"
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 90,
+      "text": "      - item_id: \"5.1\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 91,
+      "text": "        description: \"Implement transactional first-review command\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 92,
+      "text": "        tasks:"
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 93,
+      "text": "          - task_id: \"T020\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 94,
+      "text": "            description: \"Test comment bounds, auth, fixed Clock and review outcomes\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 95,
+      "text": "          - task_id: \"T022\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 96,
+      "text": "            description: \"Test real concurrent review/delete and stale-save safety\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 97,
+      "text": "          - task_id: \"T023\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 98,
+      "text": "            description: \"Add guarded native first-review command\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 99,
+      "text": "          - task_id: \"T024\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 100,
+      "text": "            description: \"Add Clock, ReviewOutcome and trusted transactional review service\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 101,
+      "text": "      - item_id: \"5.2\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 102,
+      "text": "        description: \"Add review form and status views\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 103,
+      "text": "        tasks:"
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 104,
+      "text": "          - task_id: \"T021\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 105,
+      "text": "            description: \"Test real auth/CSRF, forgery, conflicts and privacy\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 106,
+      "text": "          - task_id: \"T025\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 107,
+      "text": "            description: \"Add review endpoint with explicit responses\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 108,
+      "text": "          - task_id: \"T026\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 109,
+      "text": "            description: \"Add review form, UTC status and accessible feedback\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 110,
+      "text": "          - task_id: \"T027\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 111,
+      "text": "            description: \"Run and record independent moderation acceptance\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 112,
+      "text": "  - phase_id: \"Phase-6\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 113,
+      "text": "    phase_name: \"US4 - Filter the Existing Gallery\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 114,
+      "text": "    items:"
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 115,
+      "text": "      - item_id: \"6.1\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 116,
+      "text": "        description: \"Reuse tag validation for unit filtering\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 117,
+      "text": "        tasks:"
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 118,
+      "text": "          - task_id: \"T028\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 119,
+      "text": "            description: \"Test filter permissions, shared validation and failures\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 120,
+      "text": "          - task_id: \"T029\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 121,
+      "text": "            description: \"Test native exact unit matching and ordering\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 122,
+      "text": "          - task_id: \"T031\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 123,
+      "text": "            description: \"Add exact native query and protected filter service\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 124,
+      "text": "      - item_id: \"6.2\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 125,
+      "text": "        description: \"Integrate filtering without breaking upload/navigation\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 126,
+      "text": "        tasks:"
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 127,
+      "text": "          - task_id: \"T030\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 128,
+      "text": "            description: \"Test filter/reset, auth, navigation and explicit failures\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 129,
+      "text": "          - task_id: \"T032\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 130,
+      "text": "            description: \"Add optional filter controller integration and explicit errors\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 131,
+      "text": "          - task_id: \"T033\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 132,
+      "text": "            description: \"Add accessible filter UI and authoritative upload refresh\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 133,
+      "text": "          - task_id: \"T034\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 134,
+      "text": "            description: \"Run and record independent filter acceptance\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 135,
+      "text": "  - phase_id: \"Phase-7\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 136,
+      "text": "    phase_name: \"Cross-Cutting Validation and Human Sign-Off\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 137,
+      "text": "    items:"
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 138,
+      "text": "      - item_id: \"7.1\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 139,
+      "text": "        description: \"Establish behaviour, database and accessibility evidence\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 140,
+      "text": "        tasks:"
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 141,
+      "text": "          - task_id: \"T036\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 142,
+      "text": "            description: \"Run Java 8 and isolated Oracle JUnit validation\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 143,
+      "text": "          - task_id: \"T037\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 144,
+      "text": "            description: \"Record rendered WCAG 2.2 AA verification\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 145,
+      "text": "          - task_id: \"T038\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 146,
+      "text": "            description: \"Measure 100 filter and 100 review actions on 1000 items\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 147,
+      "text": "          - task_id: \"T039\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 148,
+      "text": "            description: \"Review learner-data, privacy and credential boundaries\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 149,
+      "text": "          - task_id: \"T040\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 150,
+      "text": "            description: \"Update README usage, constraints and runbook links\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 151,
+      "text": "          - task_id: \"T041\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 152,
+      "text": "            description: \"Obtain actual human spec, plan and PR approvals\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 153,
+      "text": "missing_plan_items: []"
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 154,
+      "text": "orphan_tasks: []"
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 155,
+      "text": "upstream_trace:"
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 156,
+      "text": "  - plan_item: \"1.1\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 157,
+      "text": "    source_requirements: [\"REQ-001\"]"
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 158,
+      "text": "    tasks: [\"T001\", \"T010\"]"
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 159,
+      "text": "  - plan_item: \"1.2\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 160,
+      "text": "    source_requirements: [\"REQ-001\", \"REQ-009\", \"REQ-019\"]"
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 161,
+      "text": "    tasks: [\"T002\", \"T035\"]"
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 162,
+      "text": "  - plan_item: \"2.1\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 163,
+      "text": "    source_requirements: [\"REQ-002\", \"REQ-003\", \"REQ-004\", \"REQ-005\", \"REQ-009\", \"REQ-011\", \"REQ-013\", \"REQ-019\"]"
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 164,
+      "text": "    tasks: [\"T003\", \"T004\", \"T005\"]"
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 165,
+      "text": "  - plan_item: \"2.2\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 166,
+      "text": "    source_requirements: [\"REQ-014\", \"REQ-015\", \"REQ-016\", \"REQ-018\"]"
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 167,
+      "text": "    tasks: [\"T006\", \"T007\", \"T008\"]"
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 168,
+      "text": "  - plan_item: \"3.1\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 169,
+      "text": "    source_requirements: [\"REQ-001\", \"REQ-009\", \"REQ-019\"]"
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 170,
+      "text": "    tasks: [\"T009\", \"T011\", \"T012\"]"
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 171,
+      "text": "  - plan_item: \"4.1\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 172,
+      "text": "    source_requirements: [\"REQ-002\", \"REQ-003\", \"REQ-004\", \"REQ-005\", \"REQ-016\", \"REQ-018\"]"
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 173,
+      "text": "    tasks: [\"T013\", \"T015\", \"T016\", \"T017\"]"
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 174,
+      "text": "  - plan_item: \"4.2\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 175,
+      "text": "    source_requirements: [\"REQ-006\", \"REQ-015\", \"REQ-016\", \"REQ-017\", \"REQ-018\"]"
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 176,
+      "text": "    tasks: [\"T014\", \"T018\", \"T019\"]"
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 177,
+      "text": "  - plan_item: \"5.1\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 178,
+      "text": "    source_requirements: [\"REQ-009\", \"REQ-010\", \"REQ-011\", \"REQ-013\", \"REQ-014\", \"REQ-018\", \"REQ-019\"]"
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 179,
+      "text": "    tasks: [\"T020\", \"T022\", \"T023\", \"T024\"]"
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 180,
+      "text": "  - plan_item: \"5.2\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 181,
+      "text": "    source_requirements: [\"REQ-010\", \"REQ-011\", \"REQ-012\", \"REQ-014\", \"REQ-015\", \"REQ-017\", \"REQ-018\"]"
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 182,
+      "text": "    tasks: [\"T021\", \"T025\", \"T026\", \"T027\"]"
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 183,
+      "text": "  - plan_item: \"6.1\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 184,
+      "text": "    source_requirements: [\"REQ-004\", \"REQ-005\", \"REQ-007\", \"REQ-008\", \"REQ-015\", \"REQ-018\"]"
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 185,
+      "text": "    tasks: [\"T028\", \"T029\", \"T031\"]"
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 186,
+      "text": "  - plan_item: \"6.2\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 187,
+      "text": "    source_requirements: [\"REQ-001\", \"REQ-007\", \"REQ-008\", \"REQ-015\", \"REQ-017\", \"REQ-018\"]"
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 188,
+      "text": "    tasks: [\"T030\", \"T032\", \"T033\", \"T034\"]"
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 189,
+      "text": "  - plan_item: \"7.1\""
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 190,
+      "text": "    source_requirements: [\"REQ-001\", \"REQ-016\", \"REQ-017\", \"REQ-019\"]"
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 191,
+      "text": "    tasks: [\"T036\", \"T037\", \"T038\", \"T039\", \"T040\", \"T041\"]"
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 192,
+      "text": "validation:"
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 193,
+      "text": "  passed: true"
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 194,
+      "text": "  errors: []"
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 195,
+      "text": "  warnings: []"
+    },
+    {
+      "hunkId": "file-4-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 196,
+      "text": "  notes: \"Traceability of 41 unchecked execution tasks only; no implementation, runtime evidence or human approval claimed.\""
+    }
+  ]
+}

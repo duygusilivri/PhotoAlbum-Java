@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "snapshot-f24baf05-fa97-4dd9-927f-4d15468629b0",
+  "fileId": "file-1",
+  "lines": [
+    {
+      "hunkId": "file-1-h1",
+      "kind": "context",
+      "oldLine": 3,
+      "newLine": 3,
+      "text": ""
+    },
+    {
+      "hunkId": "file-1-h1",
+      "kind": "context",
+      "oldLine": 4,
+      "newLine": 4,
+      "text": "<!-- SPECKIT START -->"
+    },
+    {
+      "hunkId": "file-1-h1",
+      "kind": "context",
+      "oldLine": 5,
+      "newLine": 5,
+      "text": "For additional context about technologies to be used, project structure,"
+    },
+    {
+      "hunkId": "file-1-h1",
+      "kind": "delete",
+      "oldLine": 6,
+      "newLine": null,
+      "text": "shell commands, and other important information, read the current plan"
+    },
+    {
+      "hunkId": "file-1-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 6,
+      "text": "shell commands, and other important information, read the current plan:"
+    },
+    {
+      "hunkId": "file-1-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 7,
+      "text": "`specs/001-evidence-tagging-review/plan.md`."
+    },
+    {
+      "hunkId": "file-1-h1",
+      "kind": "context",
+      "oldLine": 7,
+      "newLine": 8,
+      "text": "<!-- SPECKIT END -->"
+    }
+  ]
+}

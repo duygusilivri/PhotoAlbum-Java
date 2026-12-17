@@ -1,0 +1,30 @@
+{
+  "reviewId": "review-99402fb2-01f1-4559-9c2f-bfa38b12b7f0",
+  "summary": "Checklist and checkpoint status were compared to the underlying planning artifacts.",
+  "findings": [],
+  "coverage": {
+    "notApplicable": null,
+    "hunkIds": [
+      "file-1-h1",
+      "file-2-h1",
+      "file-3-h1",
+      "file-4-h1",
+      "file-5-h1"
+    ],
+    "fileIds": [
+      "file-1",
+      "file-2",
+      "file-3",
+      "file-4",
+      "file-5"
+    ]
+  },
+  "snapshotId": "snapshot-f24baf05-fa97-4dd9-927f-4d15468629b0",
+  "limitations": [],
+  "workItemId": "readiness-3",
+  "execution": "completed",
+  "observations": [
+    "The checklist notes distinguish specification quality from delivery and human approval. PR metadata is not applicable before a PR exists."
+  ],
+  "schemaVersion": 1
+}

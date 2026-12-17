@@ -1,0 +1,46 @@
+{
+  "findings": [
+    {
+      "criterion": "Task T036 explicitly requires URL, driver and dialect overrides; committed src/test/resources/application-test.properties sets H2 driver and dialect.",
+      "remediation": "List all three Oracle overrides along with database replacement NONE and a safe DDL mode, or link directly to the complete T036 configuration.",
+      "anchors": [
+        {
+          "side": "new",
+          "startLine": 33,
+          "fileId": "file-9",
+          "endLine": 37,
+          "hunkId": "file-9-h1"
+        }
+      ],
+      "claim": "The Oracle test instructions omit explicit JDBC driver and Hibernate dialect overrides.",
+      "consequence": "Following the quickstart can keep the H2 driver or dialect from application-test.properties even with the Oracle URL, so the intended Oracle acceptance tests fail at connection or use the wrong SQL dialect.",
+      "id": "oracle-test-settings",
+      "severity": "Medium"
+    }
+  ],
+  "observations": [
+    "Not assessed: real Java 8, Oracle, browser, timing results or approval. Quickstart baseline identifies H2 and host Java 17."
+  ],
+  "reviewId": "review-99402fb2-01f1-4559-9c2f-bfa38b12b7f0",
+  "limitations": [],
+  "workItemId": "readiness-13",
+  "schemaVersion": 1,
+  "execution": "completed",
+  "coverage": {
+    "hunkIds": [
+      "file-8-h1",
+      "file-9-h1",
+      "file-10-h1",
+      "file-12-h1"
+    ],
+    "notApplicable": null,
+    "fileIds": [
+      "file-8",
+      "file-9",
+      "file-10",
+      "file-12"
+    ]
+  },
+  "snapshotId": "snapshot-f24baf05-fa97-4dd9-927f-4d15468629b0",
+  "summary": "Reviewed the quickstart as a pre-release procedure; no PR metadata exists."
+}

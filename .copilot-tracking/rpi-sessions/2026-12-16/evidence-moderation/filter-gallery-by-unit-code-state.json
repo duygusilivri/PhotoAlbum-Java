@@ -1,0 +1,73 @@
+{
+  "task_id": "filter-gallery-by-unit-code",
+  "task_slug": "filter-gallery-by-unit-code",
+  "session_name": "Gallery unit-code filtering",
+  "parent_task": null,
+  "child_tasks": [],
+  "mode": "manual",
+  "active_phase": "Implement",
+  "status": "active",
+  "session_status": "stopped",
+  "artifact_paths": {
+    "challenge": null,
+    "research": ".copilot-tracking/research/2026-12-16/filter-gallery-by-unit-code-research.md",
+    "plan": ".copilot-tracking/plans/2026-12-16/filter-gallery-by-unit-code-plan.md",
+    "critique": ".copilot-tracking/reviews/plans/2026-12-16/filter-gallery-by-unit-code-plan-critique.md",
+    "changes": ".copilot-tracking/changes/2026-12-16/filter-gallery-by-unit-code-changes.md",
+    "review": null,
+    "refinement": null,
+    "walkthrough": null
+  },
+  "documents": {
+    "challenge": [],
+    "research": [".copilot-tracking/research/2026-12-16/filter-gallery-by-unit-code-research.md"],
+    "plan": [".copilot-tracking/plans/2026-12-16/filter-gallery-by-unit-code-plan.md"],
+    "critique": [".copilot-tracking/reviews/plans/2026-12-16/filter-gallery-by-unit-code-plan-critique.md"],
+    "changes": [".copilot-tracking/changes/2026-12-16/filter-gallery-by-unit-code-changes.md"],
+    "review": [],
+    "refinement": [],
+    "walkthrough": []
+  },
+  "optional_skills": {
+    "challenger": { "status": "skipped", "decided_by": "agent", "reason": "Named, bounded slice with existing requirements." },
+    "research": { "status": "completed", "decided_by": "user", "reason": "One evidence-backed research cycle completed; D2 directly answered." },
+    "plan_critique": { "status": "completed", "decided_by": "user", "reason": "Standard critique Complete / Pass across four fresh-context lenses; no material findings." },
+    "refine": { "status": "skipped", "decided_by": "agent", "reason": "P01 implementation only; no Review or Refine authorized." }
+  },
+  "execution_plan": {
+    "research": { "target": "current-session", "subagents": "none", "model": null, "note": "Direct repository research." },
+    "plan": { "target": "current-session", "subagents": "auto", "model": null, "note": "Plan with retained user decisions; independent critique." },
+    "implement": { "target": "current-session", "subagents": "auto", "model": null, "note": "Direct user authorization: P01 only, then stop; no review chaining." }
+  },
+  "execution_metadata": {
+    "critique_isolation": "fresh-subagent",
+    "review_isolation": null,
+    "refine_isolation": null,
+    "subagent_runs": [
+      { "phase": "Plan Critique", "skill": "rpi", "agent": "general-purpose: unit-filter-coverage", "model": null, "reasoning_effort": null, "context_tier": null, "isolated": true },
+      { "phase": "Plan Critique", "skill": "rpi", "agent": "general-purpose: unit-filter-evidence", "model": null, "reasoning_effort": null, "context_tier": null, "isolated": true },
+      { "phase": "Plan Critique", "skill": "rpi", "agent": "general-purpose: unit-filter-executability", "model": null, "reasoning_effort": null, "context_tier": null, "isolated": true },
+      { "phase": "Plan Critique", "skill": "rpi", "agent": "general-purpose: unit-filter-risk", "model": null, "reasoning_effort": null, "context_tier": null, "isolated": true }
+    ]
+  },
+  "confirmed_decisions": [
+    { "decision": "Automatic session scope", "status": "confirmed", "evidence": "Gallery filtering by unit code, using specs/ and .specify/memory/ as requirements. Research, plan and critique completed; subsequent direct approval allows P01 source/test/schema-default/documentation changes only, then stop. No live schema operations." },
+    { "decision": "Automatic progression boundary", "status": "stop-after-P01", "evidence": "Initial before-implementation stop was observed. Subsequent direct user request: Execute phase P01 of the approved plan for the unit-code filter, then stop." },
+    { "decision": "Research decision participation", "status": "user-retained", "evidence": "Direct user request: with me." },
+    { "decision": "Plan decision participation", "status": "user-retained", "evidence": "Direct user request: with me." },
+    { "decision": "Subagent use", "status": "auto", "evidence": "Fresh-context critique required by the active RPI skill; no research helpers needed." },
+    { "decision": "Human review", "status": "pending", "evidence": "Constitution VIII; no human approval inferred from supplied Spec Kit artifacts." },
+    { "decision": "Canvas", "status": "current", "evidence": "instanceId rpi-filter-gallery-by-unit-code; handle 38BJ; extensionId plugin:hve-core:rpi-workflow" },
+    { "decision": "Research disposition", "status": "executed", "evidence": "One direct Wider/Deeper/Contrarian cycle; canonical evidence C1-C13." },
+    { "decision": "D2 slice boundary", "status": "confirmed", "evidence": "Direct question-tool answer: unit-only-end-to-end. Include optional unit-code upload, persistence and filtering; defer learner IDs and reviews. This is not implementation approval." },
+    { "decision": "Plan disposition", "status": "planned", "evidence": "New slice-specific plan derived from Spec Kit requirements and confirmed D2; original full-feature artifacts not replaced." },
+    { "decision": "Planning critique", "status": "Complete / Pass", "evidence": "Four isolated lens returns and parent source/plan verification; no material findings. Host-managed model metadata unavailable, not inferred." },
+    { "decision": "Planning readiness", "status": "Ready", "evidence": "Research complete, D2 answered, plan coverage and critique complete. User subsequently approved P01 implementation only; spec/PR review and later-phase authorization remain pending." },
+    { "decision": "Before-implementation stop", "status": "superseded for P01 only", "evidence": "Original planning stop was enforced; current direct user request authorizes only P01." },
+    { "decision": "Implementation approval and scope", "status": "P01 approved", "evidence": "Direct user input: Execute phase P01 of the approved plan for the unit-code filter, then stop." },
+    { "decision": "P01 execution", "status": "Complete", "evidence": "P01/P01-T01/P01-T02 checked with changes evidence; focused 28 and full 29 tests passed on Java 17/H2. Oracle/Java 8 acceptance remains pending. P02-P04 and Review unstarted; session stopped at authorized boundary." }
+  ],
+  "blockers": [],
+  "next_action": { "phase": "Implement", "action": "Await explicit user direction; P01 complete, P02-P04 and Review unstarted. Do not advance automatically." },
+  "prioritized_follow_ups": []
+}

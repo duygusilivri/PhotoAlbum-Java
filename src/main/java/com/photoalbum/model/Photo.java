@@ -90,6 +90,9 @@ public class Photo {
     @Column(name = "height")
     private Integer height;
 
+    @Column(name = "unit_code", length = 32, columnDefinition = "VARCHAR2(32 CHAR)")
+    private String unitCode;
+
     // Default constructor
     public Photo() {
         this.id = UUID.randomUUID().toString();
@@ -196,6 +199,14 @@ public class Photo {
 
     public void setHeight(Integer height) {
         this.height = height;
+    }
+
+    public String getUnitCode() {
+        return unitCode;
+    }
+
+    public void setUnitCode(String unitCode) {
+        this.unitCode = EvidenceTags.normalizeUnitCode(unitCode);
     }
 
     @Override

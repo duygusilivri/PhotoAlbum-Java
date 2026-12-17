@@ -50,7 +50,7 @@ A photo gallery application built with Spring Boot and Oracle Database, featurin
    - Start Oracle Database 21c Express Edition container
    - Build the Java Spring Boot application
    - Start the Photo Album application container
-   - Automatically create the database schema using JPA/Hibernate
+   - Create or additively update the database schema using JPA/Hibernate
 
 3. **Wait for services to start**:
    - Oracle DB takes 2-3 minutes to initialize on first run
@@ -83,9 +83,31 @@ A photo gallery application built with Spring Boot and Oracle Database, featurin
 
 The application uses Spring Data JPA with Hibernate for automatic schema management:
 
-1. **Automatic Schema Creation**: Hibernate automatically creates tables and indexes
+1. **Additive Schema Management**: Both runtime profiles use `ddl-auto=update` and
+   halt on schema errors; the isolated H2 test profile retains `create-drop`
 2. **User Creation**: Oracle init scripts create the `photoalbum` user
-3. **No Manual Setup Required**: Everything is handled automatically
+3. **Retained Data**: Back up and rehearse schema changes on an isolated copy before
+   deployment. Automatic DDL is not a migration or rollback guarantee
+
+### Unit-Code Foundation Rollout
+
+The current stage adds only nullable `UNIT_CODE` (`VARCHAR2(32 CHAR)`) and shared
+Unicode-aware normalization. Existing rows remain untagged; IDs, BLOBs, metadata and
+timestamps are unchanged. Unit-tagged uploads, gallery filtering, learner fields and
+reviews are not yet delivered.
+
+Follow the [staged migration and rollback runbook](specs/001-evidence-tagging-review/data-model.md#unit-only-p01-stage)
+before using retained data. Pause writes, verify a restorable backup, inspect effective
+settings for destructive overrides, and rehearse expansion/restart with one application
+instance and `SPRING_JPA_HIBERNATE_DDL_AUTO=update`. Verify the Oracle character set
+(AL32UTF8 for the full Unicode range), `CHAR` length semantics and 32-code-point
+boundaries, including supplementary characters; H2 tests do not certify Oracle storage.
+
+For an **old-artifact rollback**, stop the new application and set
+`SPRING_JPA_HIBERNATE_DDL_AUTO=none` **before** starting the old artifact: its bundled
+`create` default can destroy photos. Retain the nullable column, verify legacy flows,
+and do not drop columns automatically. An old-code delete also removes that photo's
+unit; restoring a backup may lose writes since the restore point.
 
 ### Database Schema
 
@@ -102,6 +124,7 @@ The application creates the following table structure in Oracle:
 - `WIDTH` (NUMBER, Nullable)
 - `HEIGHT` (NUMBER, Nullable)
 - `PHOTO_DATA` (BLOB, Not Null)
+- `UNIT_CODE` (VARCHAR2(32 CHAR), Nullable; unit-only foundation)
 
 #### Indexes
 - `IDX_PHOTOS_UPLOADED_AT` (Index on UPLOADED_AT for chronological queries)

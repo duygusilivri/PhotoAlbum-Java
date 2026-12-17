@@ -1,0 +1,28 @@
+{
+  "reviewId": "review-99402fb2-01f1-4559-9c2f-bfa38b12b7f0",
+  "summary": "No changed interaction is defined by the tooling pointer or checkpoint records.",
+  "findings": [],
+  "coverage": {
+    "notApplicable": "Governance artifacts do not add or change a product control, screen, or interaction.",
+    "hunkIds": [
+      "file-1-h1",
+      "file-2-h1",
+      "file-3-h1",
+      "file-4-h1",
+      "file-5-h1"
+    ],
+    "fileIds": [
+      "file-1",
+      "file-2",
+      "file-3",
+      "file-4",
+      "file-5"
+    ]
+  },
+  "snapshotId": "snapshot-f24baf05-fa97-4dd9-927f-4d15468629b0",
+  "limitations": [],
+  "workItemId": "accessibility-4",
+  "execution": "completed",
+  "observations": [],
+  "schemaVersion": 1
+}

@@ -1,0 +1,30 @@
+{
+  "findings": [],
+  "reviewId": "review-99402fb2-01f1-4559-9c2f-bfa38b12b7f0",
+  "limitations": [],
+  "schemaVersion": 1,
+  "workItemId": "security-5",
+  "observations": [
+    "The pinned feature directory remains inside the workspace."
+  ],
+  "execution": "completed",
+  "snapshotId": "snapshot-f24baf05-fa97-4dd9-927f-4d15468629b0",
+  "coverage": {
+    "hunkIds": [
+      "file-1-h1",
+      "file-2-h1",
+      "file-3-h1",
+      "file-4-h1",
+      "file-5-h1"
+    ],
+    "fileIds": [
+      "file-1",
+      "file-2",
+      "file-3",
+      "file-4",
+      "file-5"
+    ],
+    "notApplicable": "No executable or deployment policy change in governance files."
+  },
+  "summary": "Pointer and traceability records do not introduce a runtime trust boundary."
+}

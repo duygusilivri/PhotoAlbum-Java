@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "snapshot-f24baf05-fa97-4dd9-927f-4d15468629b0",
+  "fileId": "file-2",
+  "lines": [
+    {
+      "hunkId": "file-2-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 1,
+      "text": "{"
+    },
+    {
+      "hunkId": "file-2-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 2,
+      "text": "  \"feature_directory\": \"specs\\\\001-evidence-tagging-review\""
+    },
+    {
+      "hunkId": "file-2-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 3,
+      "text": "}"
+    }
+  ]
+}

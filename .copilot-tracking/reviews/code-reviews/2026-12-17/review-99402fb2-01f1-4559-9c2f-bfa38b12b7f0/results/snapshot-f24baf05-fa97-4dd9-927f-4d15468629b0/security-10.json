@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "summary": "Guard assessor and independent verifier examined the proposed HTTP, persistence and recovery boundaries.",
+  "snapshotId": "snapshot-f24baf05-fa97-4dd9-927f-4d15468629b0",
+  "workItemId": "security-10",
+  "coverage": {
+    "notApplicable": null,
+    "fileIds": [
+      "file-6",
+      "file-7",
+      "file-11"
+    ],
+    "hunkIds": [
+      "file-6-h1",
+      "file-7-h1",
+      "file-11-h1"
+    ]
+  },
+  "limitations": [],
+  "reviewId": "review-99402fb2-01f1-4559-9c2f-bfa38b12b7f0",
+  "execution": "completed",
+  "findings": [
+    {
+      "vector": "security",
+      "consequence": "The current Basic-authenticated upload and delete already lack CSRF checks. Under the proposal, a forged browser write could also persist tags or remove the associated review along with its photo; Basic authentication does not establish request intent.",
+      "severity": "Medium",
+      "remediation": "Protect browser upload and delete as well as review. If legacy programmatic clients need an exemption, make it unavailable to browser-managed credentials and verify denied operations cannot write.",
+      "anchors": [
+        {
+          "startLine": 41,
+          "hunkId": "file-6-h1",
+          "side": "new",
+          "fileId": "file-6",
+          "endLine": 49
+        },
+        {
+          "startLine": 116,
+          "hunkId": "file-6-h1",
+          "side": "new",
+          "fileId": "file-6",
+          "endLine": 125
+        }
+      ],
+      "id": "csrf-evidence-writes",
+      "claim": "Review-only CSRF protection leaves new evidence effects on token-exempt browser writes.",
+      "criterion": "OWASP Top 10:2025 A01 Broken Access Control; proposed contract and unchanged Spring Security policy."
+    },
+    {
+      "vector": "security",
+      "consequence": "Private, no-store protects cached responses, not browser history. The design also does not establish query redaction in access logs or telemetry; no actual disclosure was observed.",
+      "severity": "Low",
+      "remediation": "Keep the blank entry link. If retaining the GET query, require redaction in request logs/traces, a restrictive referrer policy and explicit documentation of browser history exposure.",
+      "anchors": [
+        {
+          "startLine": 28,
+          "hunkId": "file-6-h1",
+          "side": "new",
+          "fileId": "file-6",
+          "endLine": 37
+        }
+      ],
+      "id": "filter-url-handling",
+      "claim": "The staff-only filter puts unit codes in navigable URLs without defining how to handle URL copies.",
+      "criterion": "OWASP Top 10:2025 A01 and A09; REQ-015 and research.md no-tag-logging requirement."
+    },
+    {
+      "vector": "security",
+      "consequence": "New backups and restored schemas can retain photos and staff-only review metadata after rehearsal or photo deletion; access control alone does not establish protection or disposal.",
+      "severity": "Medium",
+      "remediation": "Name approved encrypted backup and restore locations, specify who owns key access and expiry, and require disposal of temporary copies after rehearsal under the applicable retention policy.",
+      "anchors": [
+        {
+          "startLine": 102,
+          "hunkId": "file-7-h1",
+          "side": "new",
+          "fileId": "file-7",
+          "endLine": 105
+        },
+        {
+          "startLine": 143,
+          "hunkId": "file-7-h1",
+          "side": "new",
+          "fileId": "file-7",
+          "endLine": 145
+        }
+      ],
+      "id": "recovery-copy-lifecycle",
+      "claim": "The migration and rollback runbook requires restricted backups but does not define encryption or cleanup for backup and restore copies.",
+      "criterion": "OWASP Top 10:2025 A04 Cryptographic Failures; runbook recovery data and operational retention responsibilities."
+    }
+  ],
+  "observations": [
+    "Scope: OWASP Top 10:2025, changed design only. Clearing the filter is not described as logout; shared-workstation use is not established, so this is not retained as a separate defect."
+  ]
+}

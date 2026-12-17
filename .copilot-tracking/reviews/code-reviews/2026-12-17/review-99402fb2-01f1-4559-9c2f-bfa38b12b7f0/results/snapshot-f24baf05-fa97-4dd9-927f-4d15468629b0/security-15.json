@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "summary": "Guard assessor and independent verifier examined the proposed rollout and tagged-write acceptance requirements.",
+  "snapshotId": "snapshot-f24baf05-fa97-4dd9-927f-4d15468629b0",
+  "workItemId": "security-15",
+  "coverage": {
+    "notApplicable": null,
+    "fileIds": [
+      "file-8",
+      "file-9",
+      "file-10",
+      "file-12"
+    ],
+    "hunkIds": [
+      "file-8-h1",
+      "file-9-h1",
+      "file-10-h1",
+      "file-12-h1"
+    ]
+  },
+  "limitations": [],
+  "reviewId": "review-99402fb2-01f1-4559-9c2f-bfa38b12b7f0",
+  "execution": "completed",
+  "findings": [
+    {
+      "vector": "security",
+      "consequence": "The single configured ADMIN and general staff guard reduce current exposure, but a task can be marked done with presentation-only checks and no test of direct unauthorized persistence.",
+      "severity": "Low",
+      "remediation": "Add the ADMIN guard to the tagged write tasks and verify denied HTTP and direct-service requests leave storage unchanged; keep the untagged legacy path.",
+      "anchors": [
+        {
+          "startLine": 93,
+          "hunkId": "file-12-h1",
+          "side": "new",
+          "fileId": "file-12",
+          "endLine": 100
+        }
+      ],
+      "id": "tagged-write-authorization-test",
+      "claim": "Tagged-upload tasks require ADMIN-only output but do not explicitly test or require ADMIN before a tagged save.",
+      "criterion": "OWASP Top 10:2025 A01; contracts/web.md requires HTTP and service authorization for staff-only operations."
+    },
+    {
+      "vector": "security",
+      "consequence": "The loopback HTTP check is not unsafe, but the runbook does not ensure an off-host listener protects Basic credentials and staff metadata. Deployed transport was not tested.",
+      "severity": "Low",
+      "remediation": "Keep HTTP local to isolated testing. Before off-host acceptance, verify HTTPS at ingress, prevent bypass to a plaintext origin, and verify secure CSRF cookie delivery.",
+      "anchors": [
+        {
+          "startLine": 64,
+          "hunkId": "file-9-h1",
+          "side": "new",
+          "fileId": "file-9",
+          "endLine": 82
+        }
+      ],
+      "id": "staff-https-gate",
+      "claim": "The quickstart does not make HTTPS verification a gate before staff authenticate off-host.",
+      "criterion": "OWASP Top 10:2025 A04 Cryptographic Failures; Basic credentials require a protected connection."
+    }
+  ],
+  "observations": [
+    "Scope: selected access-control, transport, request integrity and sensitive-data risks in committed documents. No deployed controls or working-tree implementation were tested."
+  ]
+}

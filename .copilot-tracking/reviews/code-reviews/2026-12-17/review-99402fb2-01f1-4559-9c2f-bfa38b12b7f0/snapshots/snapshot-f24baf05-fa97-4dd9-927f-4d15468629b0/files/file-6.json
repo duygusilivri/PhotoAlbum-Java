@@ -1,0 +1,1113 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "snapshot-f24baf05-fa97-4dd9-927f-4d15468629b0",
+  "fileId": "file-6",
+  "lines": [
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 1,
+      "text": "# Web and Service Contracts"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 2,
+      "text": ""
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 3,
+      "text": "**Status**: Proposed implementation contracts; existing URLs remain unchanged.  "
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 4,
+      "text": "**References**: [spec.md](../spec.md), [data-model.md](../data-model.md)."
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 5,
+      "text": ""
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 6,
+      "text": "## Access and Trust"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 7,
+      "text": ""
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 8,
+      "text": "The existing configured administrator with `ROLE_ADMIN` is the only staff/reviewer"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 9,
+      "text": "identity. Keep HTTP Basic and environment-sourced credentials; no identity service,"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 10,
+      "text": "new roles, login framework or individual-account provisioning."
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 11,
+      "text": ""
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 12,
+      "text": "For staff-only operations require authenticated ADMIN at the HTTP boundary and enforce"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 13,
+      "text": "the same policy in new service commands/filter methods. Derive reviewer identity from"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 14,
+      "text": "the trusted Spring Security context, never a request field. Derive `canViewEvidence`"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 15,
+      "text": "on the server; request booleans or hidden controls do not grant permission."
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 16,
+      "text": ""
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 17,
+      "text": "Anonymous responses must omit learner ID, unit code, review status, comment, reviewer"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 18,
+      "text": "identity and review time, including hidden fields, data attributes, scripts and headers."
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 19,
+      "text": "Never serialise the entity wholesale. Authentication-dependent pages/responses use"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 20,
+      "text": "`Cache-Control: private, no-store` and `Vary: Authorization, Cookie`."
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 21,
+      "text": ""
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 22,
+      "text": "## Existing Contracts and Additions"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 23,
+      "text": ""
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 24,
+      "text": "### GET /"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 25,
+      "text": ""
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 26,
+      "text": "- Anonymous or authenticated with **no** `unitCode` parameter: existing newest-first"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 27,
+      "text": "  gallery. Only ADMIN receives evidence tags/status and the new controls."
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 28,
+      "text": "- Presence of `unitCode`, including an empty value: ADMIN required. Return the existing"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 29,
+      "text": "  HTTP Basic challenge for no/invalid credentials; an authenticated non-admin is forbidden."
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 30,
+      "text": "  The public gallery without this parameter is not restricted."
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 31,
+      "text": "- Add a public, keyboard-accessible \"Staff evidence access\" link to `/?unitCode=` so the"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 32,
+      "text": "  browser can obtain existing Basic authentication without a new login endpoint."
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 33,
+      "text": "- An empty/whitespace code returns all photos after authentication. A nonblank code of"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 34,
+      "text": "  1-32 code points applies trimmed, case-insensitive exact matching; no catalogue check."
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 35,
+      "text": "  Unknown valid code: 200 with a no-matches message and clear-filter link to `/`."
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 36,
+      "text": "- Overlong filter: 400 with a field error, retained attempted value and no applied"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 37,
+      "text": "  result set; do not show \"no matching photos\" or falsely imply success."
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 38,
+      "text": "- Database failure on the touched gallery/filter path: explicit error response/page"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 39,
+      "text": "  (500) rather than the current catch-all empty-list success shape."
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 40,
+      "text": ""
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 41,
+      "text": "### POST /upload"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 42,
+      "text": ""
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 43,
+      "text": "Preserve multipart `files`, all existing upload validations and independent per-file"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 44,
+      "text": "results. Add optional multipart `learnerId` and `unitCode`, shared by all files in this"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 45,
+      "text": "submission. Validate both tags **before** invoking any file-save operation. Missing tags"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 46,
+      "text": "preserve old clients."
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 47,
+      "text": ""
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 48,
+      "text": "Invalid tags: HTTP 400; keep `success: false` and `error`; add field-keyed `fieldErrors`"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 49,
+      "text": "for accessible display. No files have been saved and no input is silently truncated."
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 50,
+      "text": "File-specific failures continue to appear in the existing per-file response."
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 51,
+      "text": ""
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 52,
+      "text": "The existing successful/mixed-success response retains:"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 53,
+      "text": ""
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 54,
+      "text": "```json"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 55,
+      "text": "{"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 56,
+      "text": "  \"success\": true,"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 57,
+      "text": "  \"uploadedPhotos\": ["
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 58,
+      "text": "    {"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 59,
+      "text": "      \"id\": \"photo-uuid\","
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 60,
+      "text": "      \"originalFileName\": \"coursework.jpg\","
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 61,
+      "text": "      \"filePath\": \"/uploads/compatibility-name.jpg\","
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 62,
+      "text": "      \"uploadedAt\": \"existing-format-unchanged\","
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 63,
+      "text": "      \"fileSize\": 128,"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 64,
+      "text": "      \"width\": 1,"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 65,
+      "text": "      \"height\": 1"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 66,
+      "text": "    }"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 67,
+      "text": "  ],"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 68,
+      "text": "  \"failedUploads\": ["
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 69,
+      "text": "    { \"fileName\": \"invalid-file\", \"error\": \"Existing validation message\" }"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 70,
+      "text": "  ]"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 71,
+      "text": "}"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 72,
+      "text": "```"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 73,
+      "text": ""
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 74,
+      "text": "For authenticated ADMIN only, each successful entry may add `learnerId`, `unitCode` and"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 75,
+      "text": "derived `reviewStatus` for safe immediate display. Use explicit response mapping, not"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 76,
+      "text": "Jackson serialisation of Photo, and never expose the review triple to an anonymous caller."
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 77,
+      "text": "No new credential requirement or CSRF token is added to the legacy upload contract."
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 78,
+      "text": ""
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 79,
+      "text": "The browser reads tag inputs before automatic file-selection/drop upload. Tags remain"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 80,
+      "text": "available to correct/retry after an error. When a filter is active, upload feedback must"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 81,
+      "text": "not prepend nonmatching cards. Refresh the current gallery after success under a filter,"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 82,
+      "text": "with generic feedback preserved, so database case matching and result ordering remain"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 83,
+      "text": "authoritative; ordinary unfiltered upload keeps immediate feedback and new-card display."
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 84,
+      "text": "Do not insert user-supplied values with `innerHTML`/HTML template interpolation; use text"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 85,
+      "text": "nodes for touched feedback/card rendering."
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 86,
+      "text": ""
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 87,
+      "text": "### GET /detail/{id}"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 88,
+      "text": ""
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 89,
+      "text": "Keep public image, original metadata, IDs/links and global previous/next navigation."
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 90,
+      "text": "An unknown photo still redirects to `/`."
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 91,
+      "text": ""
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 92,
+      "text": "Only ADMIN receives tags, derived review status, saved review details and an unreviewed"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 93,
+      "text": "item's review form. Use escaped `th:text` output and a visible UTC timezone. No client"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 94,
+      "text": "field controls reviewer identity/time. The existing detail template is extended, not"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 95,
+      "text": "replaced with another frontend."
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 96,
+      "text": ""
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 97,
+      "text": "### POST /detail/{id}/review (new)"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 98,
+      "text": ""
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 99,
+      "text": "| Input/result | Contract |"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 100,
+      "text": "|--------------|----------|"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 101,
+      "text": "| Form body | `comment` only as business input; 1-500 code points after trimming |"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 102,
+      "text": "| Authentication | Existing ADMIN required; unauthenticated requests passing CSRF validation are challenged, non-admin denied |"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 103,
+      "text": "| Request forgery protection | Cookie-backed Spring Security CSRF token required for this new POST only; missing/invalid token is 403, potentially before the authentication challenge |"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 104,
+      "text": "| Success | 302 redirect to the unchanged `/detail/{id}` with generic success feedback |"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 105,
+      "text": "| Invalid/blank/overlong comment | 400, render existing detail with retained comment and field error; no review write |"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 106,
+      "text": "| Missing/deleted item | 404 with accessible failure feedback; no insertion |"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 107,
+      "text": "| Already Reviewed | 409 with accessible conflict feedback; original review unchanged |"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 108,
+      "text": "| Partial review triple | 500/integrity error; never overwrite or quietly treat as Unreviewed |"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 109,
+      "text": "| Storage failure | 500 with generic feedback; rollback and no partial review |"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 110,
+      "text": ""
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 111,
+      "text": "Use a form-specific object or explicit field extraction, never bind arbitrary Photo"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 112,
+      "text": "properties. Extra `reviewedBy`/`reviewedAt` values are not trusted or persisted."
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 113,
+      "text": "Place the success message on the detail page: the current template lacks the"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 114,
+      "text": "gallery-style flash-message block, so add accessible feedback there."
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 115,
+      "text": ""
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 116,
+      "text": "Use the existing Spring Security `CookieCsrfTokenRepository` and a narrow request matcher"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 117,
+      "text": "for the new review action, with a Thymeleaf hidden token. Keep the existing stateless"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 118,
+      "text": "authentication policy; no session-based login. Explicitly retain old upload/delete"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 119,
+      "text": "token exemptions rather than globally changing their established contracts."
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 120,
+      "text": ""
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 121,
+      "text": "### POST /detail/{id}/delete"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 122,
+      "text": ""
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 123,
+      "text": "Keep authentication, redirect to `/`, and existing success/missing/failure feedback."
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 124,
+      "text": "Deleting the one Photo row also removes all review data. A failed transactional deletion"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 125,
+      "text": "preserves the surviving row and review. Do not add a review lock, archive or retention"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 126,
+      "text": "condition that blocks an otherwise permitted deletion."
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 127,
+      "text": ""
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 128,
+      "text": "### GET /photo/{id}"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 129,
+      "text": ""
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 130,
+      "text": "Keep public photo bytes, MIME type, no-cache headers and current missing/error handling."
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 131,
+      "text": "Do not add evidence tags or review values to response headers or bytes. The feature does"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 132,
+      "text": "not redact already uploaded content or change existing original-filename metadata."
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 133,
+      "text": ""
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 134,
+      "text": "## Service Operations"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 135,
+      "text": ""
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 136,
+      "text": "Extend `PhotoService`/`PhotoServiceImpl`, not a new service framework:"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 137,
+      "text": ""
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 138,
+      "text": "- Preserve existing `uploadPhoto(file)` and other callers; delegate the old upload"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 139,
+      "text": "  signature to the tagged overload with empty tags."
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 140,
+      "text": "- A normalised `EvidenceTags` value is validated before any file save; the service also"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 141,
+      "text": "  validates direct tagged uploads to prevent bypassing HTTP validation."
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 142,
+      "text": "- `getPhotosByUnitCode`: ADMIN check, shared unit normalisation, blank-to-unfiltered,"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 143,
+      "text": "  exact-match repository query; propagate validation/storage failures explicitly."
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 144,
+      "text": "- `reviewPhoto`: ADMIN check and trusted reviewer extraction, trimmed comment validation,"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 145,
+      "text": "  injected clock, guarded update, typed Reviewed/already-reviewed/missing outcomes."
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 146,
+      "text": "  Invalid partial triples and database failures are explicit errors, not success values."
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 147,
+      "text": "- Keep each file upload in its own existing transactional service call; do not make a"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 148,
+      "text": "  multi-file controller loop one all-or-nothing transaction. Review has its own short"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 149,
+      "text": "  service transaction; no BLOB mutation, snapshot clone or separate audit write."
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 150,
+      "text": ""
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 151,
+      "text": "## Accessibility Acceptance"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 152,
+      "text": ""
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 153,
+      "text": "Extend `index.html`, `detail.html`, `upload.js` and `site.css` with native labelled fields,"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 154,
+      "text": "keyboard-operable file-picker alternative, filter/apply/clear and review buttons,"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 155,
+      "text": "visible focus, non-colour review-state text, associated field errors, accessible live"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 156,
+      "text": "feedback and appropriate focus movement after errors. Keep click/drop upload available."
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 157,
+      "text": "Meet applicable WCAG 2.2 AA criteria, including contrast and target/focus behaviour;"
+    },
+    {
+      "hunkId": "file-6-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 158,
+      "text": "automated HTML assertions do not replace keyboard and rendered-contrast verification."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "findings": [],
+  "observations": [
+    "Criteria: constitution I–VIII and .specify/templates/tasks-template.md. The task ID namespaces are explicit; human review is not inferred. Behavior baseline sequencing is recorded once under functional."
+  ],
+  "reviewId": "review-99402fb2-01f1-4559-9c2f-bfa38b12b7f0",
+  "limitations": [],
+  "workItemId": "standards-12",
+  "schemaVersion": 1,
+  "execution": "completed",
+  "coverage": {
+    "hunkIds": [
+      "file-8-h1",
+      "file-9-h1",
+      "file-10-h1",
+      "file-12-h1"
+    ],
+    "notApplicable": null,
+    "fileIds": [
+      "file-8",
+      "file-9",
+      "file-10",
+      "file-12"
+    ]
+  },
+  "snapshotId": "snapshot-f24baf05-fa97-4dd9-927f-4d15468629b0",
+  "summary": "Checked plan and task conventions against the constitution and Spec Kit templates."
+}

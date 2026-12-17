@@ -1,0 +1,1162 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "snapshot-f24baf05-fa97-4dd9-927f-4d15468629b0",
+  "fileId": "file-10",
+  "lines": [
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 1,
+      "text": "# Research: Evidence Tagging and Moderation Review"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 2,
+      "text": ""
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 3,
+      "text": "**Date**: 2026-12-16  "
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 4,
+      "text": "**Status**: Design decisions proposed for human review  "
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 5,
+      "text": "**Constraints**: Spring Boot 2.7.18, Java 8, existing Spring Data JPA and Thymeleaf;"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 6,
+      "text": "JPA-managed Oracle schema; no external services or new frameworks."
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 7,
+      "text": ""
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 8,
+      "text": "## 1. Review Storage Decision"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 9,
+      "text": ""
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 10,
+      "text": "**Decision**: Add nullable review attributes to the existing `Photo` entity and `PHOTOS`"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 11,
+      "text": "table, alongside nullable learner and unit tags. Derive Reviewed only from a complete,"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 12,
+      "text": "valid comment/reviewer/timestamp triple; all null is Unreviewed and a partial triple is"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 13,
+      "text": "an integrity error. Do not introduce a Review entity, table or independently stored status."
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 14,
+      "text": ""
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 15,
+      "text": "| Consideration | Review columns on Photo (recommended) | Separate optional Review entity |"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 16,
+      "text": "|---------------|---------------------------------------|---------------------------------|"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 17,
+      "text": "| Current cardinality | Directly models zero or one immutable review | Requires a unique photo reference or shared primary key |"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 18,
+      "text": "| Deletion | Deleting the photo row removes the review automatically | Needs an explicit transactional delete/cascade and foreign key |"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 19,
+      "text": "| Replacement | A new Photo has null review fields | A new Photo must not inherit the old association |"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 20,
+      "text": "| Legacy migration | Five additive nullable columns; no fabricated backfill | Same tag columns plus a new table and relationship |"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 21,
+      "text": "| Concurrent first review | One guarded update; one winner | Unique constraint on photo identity; translate duplicate inserts |"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 22,
+      "text": "| Read path | No join; existing native entity queries must include new columns | Join/lazy relationship and possible extra reads |"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 23,
+      "text": "| Privacy | New columns must not be emitted to public views/responses | Still needs explicit access control; a separate table is not permission |"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 24,
+      "text": "| Longer-term fit | Revisit if independent retention, multiple reviews or history is agreed | Better if those requirements are adopted later |"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 25,
+      "text": ""
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 26,
+      "text": "**Rationale**: The confirmed review has exactly the same lifetime as the evidence, cannot"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 27,
+      "text": "be edited and has no audit history after deletion. A separate lifecycle adds constraints,"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 28,
+      "text": "mapping and cascade tests without satisfying an additional current requirement."
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 29,
+      "text": ""
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 30,
+      "text": "**Alternatives considered**: A separate one-to-one entity; an embedded JPA value object"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 31,
+      "text": "on Photo; a review-event log. The first is unnecessary now, an embeddable adds no storage"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 32,
+      "text": "benefit for three fields, and a retained event log conflicts with the confirmed lifecycle."
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 33,
+      "text": ""
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 34,
+      "text": "## 2. First-Review Concurrency and BLOB Safety"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 35,
+      "text": ""
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 36,
+      "text": "**Decision**: A transactional, parameterised native `@Modifying` update changes only"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 37,
+      "text": "`REVIEW_COMMENT`, `REVIEWED_BY` and `REVIEWED_AT`, for the requested ID, only when all"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 38,
+      "text": "three are null. The affected-row count is the decision: one means Reviewed; zero means"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 39,
+      "text": "missing or already reviewed, distinguished with a fresh existence/read check."
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 40,
+      "text": ""
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 41,
+      "text": "- Use `@Transactional` at the service boundary and"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 42,
+      "text": "  `@Modifying(flushAutomatically = true, clearAutomatically = true)` for this dedicated"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 43,
+      "text": "  command. It must not run inside a transaction with unrelated pending edits."
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 44,
+      "text": "- Mark the three review mappings `updatable = false`; ordinary entity updates must not"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 45,
+      "text": "  overwrite review data. Only the guarded native command writes them. New uploads create"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 46,
+      "text": "  them null; never bind a request directly to Photo."
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 47,
+      "text": "- A later delete removes the same row, including its review. Database row locking"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 48,
+      "text": "  serialises the competing update/delete; a missing/deleted item is not recreated."
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 49,
+      "text": "  Rollback leaves the prior row/review unchanged."
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 50,
+      "text": "- No JVM-only lock, check-then-save race, version backfill or full BLOB update is needed."
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 51,
+      "text": "  Bulk native DML does not trigger entity validation/listeners: validate in the service,"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 52,
+      "text": "  parameterise SQL and clear stale persistence-context state explicitly."
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 53,
+      "text": "- A zero-row update against a partially populated review is an invariant violation, not"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 54,
+      "text": "  permission to overwrite it. Surface an explicit error and investigate the data."
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 55,
+      "text": ""
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 56,
+      "text": "**Alternatives considered**: Pessimistic JPA locking and a managed entity update would"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 57,
+      "text": "also be correct with an explicit transaction, but reads the BLOB and requires ensuring"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 58,
+      "text": "Hibernate does not rebind it during review updates. Optimistic `@Version` adds a populated"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 59,
+      "text": "legacy column and requires coordination with native writers. A guarded update is smaller"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 60,
+      "text": "for this one-time command."
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 61,
+      "text": ""
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 62,
+      "text": "## 3. Schema Management and Rollback"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 63,
+      "text": ""
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 64,
+      "text": "**Decision**: Retain Hibernate schema management, but change **both**"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 65,
+      "text": "`src/main/resources/application.properties` and `application-docker.properties` from"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 66,
+      "text": "`spring.jpa.hibernate.ddl-auto=create` to `update`. Keep `create-drop` only for isolated"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 67,
+      "text": "H2 tests. Set `spring.jpa.properties.hibernate.hbm2ddl.halt_on_error=true` for runtime"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 68,
+      "text": "schema updates, and treat any DDL error as a failed deployment."
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 69,
+      "text": ""
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 70,
+      "text": "**Rationale**: The existing `create` settings recreate the schema on restart and cannot"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 71,
+      "text": "preserve retained coursework. Nullable additions require no learner/review backfill."
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 72,
+      "text": "Hibernate `update` is not a versioned migration system and does not provide automatic"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 73,
+      "text": "rollback; deployment therefore requires a backup and rehearsal."
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 74,
+      "text": ""
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 75,
+      "text": "**Alternatives considered**: Flyway/Liquibase are deliberately not introduced; leaving"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 76,
+      "text": "`create` violates preservation; application-only rollback without a DDL override is"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 77,
+      "text": "unsafe because the old application also contains `create`."
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 78,
+      "text": ""
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 79,
+      "text": "The exact forward and rollback runbooks are in [data-model.md](data-model.md)."
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 80,
+      "text": ""
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 81,
+      "text": "## 4. Validation, Unit Matching and Time"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 82,
+      "text": ""
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 83,
+      "text": "**Decision**:"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 84,
+      "text": ""
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 85,
+      "text": "- Optional learner ID: trim, preserve case, null if blank, maximum 64 characters."
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 86,
+      "text": "- Optional unit code: trim, null if blank, maximum 32; no regex or catalogue check."
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 87,
+      "text": "  Use parameterised equality with case folding, not `LIKE`; `%`, `_`, punctuation and"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 88,
+      "text": "  internal spaces remain literal text. The same normaliser serves upload and filtering."
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 89,
+      "text": "- Comment: trim before validation, require 1-500 characters, reject rather than truncate."
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 90,
+      "text": "  Use Unicode-aware surrounding-whitespace handling available in Java 8"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 91,
+      "text": "  (`Character.isWhitespace`/`isSpaceChar`), not Java 11 `strip`."
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 92,
+      "text": "  Count Unicode code points consistently in service and browser; do not silently make"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 93,
+      "text": "  supplementary characters count twice. Verify Oracle character length semantics."
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 94,
+      "text": "- Store `reviewedAt` as UTC `LocalDateTime` in a nullable Oracle TIMESTAMP, computed by"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 95,
+      "text": "  `LocalDateTime.ofInstant(clock.instant(), ZoneOffset.UTC)` from an injected Java 8"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 96,
+      "text": "  `Clock.systemUTC()`. Display an ISO UTC value with `Z` and a visible UTC label."
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 97,
+      "text": "  This reuses the existing temporal type without changing legacy `uploadedAt` handling."
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 98,
+      "text": "- The configured authenticated administrator username is the reviewer. Validate that"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 99,
+      "text": "  the configured account identifier fits its 255-character storage before accepting"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 100,
+      "text": "  review writes; never truncate it or accept reviewer/time fields from a request."
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 101,
+      "text": ""
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 102,
+      "text": "**Alternatives considered**: `Instant` with a global JDBC UTC setting is supported by"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 103,
+      "text": "Hibernate 5.6, but changing global time handling could affect legacy upload timestamps."
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 104,
+      "text": "A new unit catalogue or a restrictive unit-code pattern would contradict clarification."
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 105,
+      "text": ""
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 106,
+      "text": "## 5. Staff-Only Views Without New Identity Services"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 107,
+      "text": ""
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 108,
+      "text": "**Decision**: Reuse the configured `ROLE_ADMIN` account and HTTP Basic authentication."
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 109,
+      "text": "Require that role for the new review command and requests containing the new unit-filter"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 110,
+      "text": "parameter. An empty `unitCode` parameter is a staff entry link: authenticate, then show"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 111,
+      "text": "the full gallery. Public `GET /`, detail and image delivery remain public."
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 112,
+      "text": ""
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 113,
+      "text": "Build `canViewEvidence` from server authentication, not request data. Omit new metadata"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 114,
+      "text": "from anonymous HTML, markup, JSON and image headers. Use `private, no-store` and"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 115,
+      "text": "`Vary: Authorization, Cookie` for authentication-dependent pages and responses; do not"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 116,
+      "text": "log tag/comment contents. Use escaped Thymeleaf output and JS text nodes."
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 117,
+      "text": ""
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 118,
+      "text": "Add cookie-backed CSRF tokens **only for the new review POST** using the existing Spring"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 119,
+      "text": "Security support. Basic-auth browser credentials do not remove CSRF risk. Retain the"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 120,
+      "text": "legacy upload/delete contract and their existing token exemptions; this does not claim"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 121,
+      "text": "to remediate their pre-existing security policy. No session-login redesign or new"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 122,
+      "text": "Thymeleaf Security dependency is required."
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 123,
+      "text": ""
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 124,
+      "text": "## 6. Existing Native Queries and UI Coupling"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 125,
+      "text": ""
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 126,
+      "text": "**Decision**: Update every Photo-returning native select in `PhotoRepository` to hydrate"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 127,
+      "text": "the five new columns: gallery, previous, next, month and pagination. Leave the unrelated"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 128,
+      "text": "statistics `Object[]` shape unchanged. Preserve current ordering, navigation and Oracle"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 129,
+      "text": "SQL semantics rather than opportunistically rewriting them."
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 130,
+      "text": ""
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 131,
+      "text": "The current upload JS submits immediately after file selection/drop. Tags must be read"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 132,
+      "text": "and validated before that submission. Under an active unit filter, do not prepend"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 133,
+      "text": "nonmatching uploads; keep its result set correct and announce successful uploads"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 134,
+      "text": "separately. Never interpolate the new tag/comment values into HTML strings."
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 135,
+      "text": ""
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 136,
+      "text": "## 7. Validation Capabilities and Remaining Evidence"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 137,
+      "text": ""
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 138,
+      "text": "The unchanged baseline `mvn -q test` completed with exit code 0: one context-load test,"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 139,
+      "text": "zero failures/errors/skips. It ran under Maven 3.6.3 and host Java 17, **not Java 8**."
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 140,
+      "text": "The project compiler target and container remain Java 8; a Java 8 runtime pass is still"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 141,
+      "text": "required during implementation validation."
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 142,
+      "text": ""
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 143,
+      "text": "Docker was not installed/on PATH during planning. Node.js v22.24.0 was available;"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 144,
+      "text": "`@playwright/test` was not installed in the workspace. No packages, browser binaries,"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 145,
+      "text": "services or containers were installed/started for planning. H2 tests are useful but do"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 146,
+      "text": "not prove Oracle native queries, character semantics, DDL or locking. Browser execution"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 147,
+      "text": "and Oracle rehearsal remain explicit implementation/release evidence, not completed work."
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 148,
+      "text": ""
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 149,
+      "text": "No product clarification remains unresolved. Spec/plan human approval and constitution"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 150,
+      "text": "ratification remain pending; these documents do not claim approval."
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 151,
+      "text": ""
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 152,
+      "text": "## Official References"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 153,
+      "text": ""
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 154,
+      "text": "- [Spring Data JPA 2.7.18: modifying queries](https://docs.spring.io/spring-data/jpa/docs/2.7.18/reference/html/#jpa.modifying-queries):"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 155,
+      "text": "  bulk changes can leave managed entities stale; explicit clear/transaction decisions."
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 156,
+      "text": "- [Spring Data JPA 2.7.18 reference](https://docs.spring.io/spring-data/jpa/docs/2.7.18/reference/html/):"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 157,
+      "text": "  transactions for declared queries and `@Lock` as the locking alternative."
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 158,
+      "text": "- [JPA javax.persistence.Column](https://docs.oracle.com/javaee/7/api/javax/persistence/Column.html):"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 159,
+      "text": "  `nullable`, `length` and `updatable` mapping behaviour."
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 160,
+      "text": "- [Spring Boot 2.7.18: Hibernate database initialisation](https://docs.spring.io/spring-boot/docs/2.7.18/reference/html/howto.html#howto.data-initialization.using-hibernate):"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 161,
+      "text": "  `none`, `validate`, `update`, `create` and `create-drop` modes."
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 162,
+      "text": "- [Hibernate ORM 5.6 guide](https://docs.hibernate.org/orm/5.6/userguide/html_single/):"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 163,
+      "text": "  Java 8 temporal mappings and JDBC timestamp/timezone considerations."
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 164,
+      "text": "- [Oracle SQL data types](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/Data-Types.html):"
+    },
+    {
+      "hunkId": "file-10-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 165,
+      "text": "  BYTE versus CHAR length semantics; verify against the deployed Oracle version."
+    }
+  ]
+}

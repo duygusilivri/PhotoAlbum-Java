@@ -1,0 +1,1052 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "review-99402fb2-01f1-4559-9c2f-bfa38b12b7f0",
+  "snapshotId": "snapshot-f24baf05-fa97-4dd9-927f-4d15468629b0",
+  "revision": 20,
+  "status": "completed",
+  "snapshotPath": "snapshots/snapshot-f24baf05-fa97-4dd9-927f-4d15468629b0/snapshot.json",
+  "areas": [
+    {
+      "impact": [],
+      "fileIds": [
+        "file-1",
+        "file-2",
+        "file-3",
+        "file-4",
+        "file-5"
+      ],
+      "before": "No active evidence feature selection or gates",
+      "title": "Spec Kit entry points and quality gates",
+      "summary": "Feature selection and planning checkpoints",
+      "id": "governance",
+      "after": "Feature pointer and quality checkpoints"
+    },
+    {
+      "impact": [],
+      "fileIds": [
+        "file-6",
+        "file-7",
+        "file-11"
+      ],
+      "before": "Existing photo application only",
+      "title": "Evidence requirements and data contracts",
+      "summary": "Defines behavior, API and storage",
+      "id": "contracts",
+      "after": "Proposed tags, filtering and review contracts"
+    },
+    {
+      "impact": [],
+      "fileIds": [
+        "file-8",
+        "file-9",
+        "file-10",
+        "file-12"
+      ],
+      "before": "No evidence feature delivery plan",
+      "title": "Implementation and acceptance instructions",
+      "summary": "Implementation sequence and acceptance runbook",
+      "id": "planning",
+      "after": "Planned tasks, research, migration and verification"
+    }
+  ],
+  "workItems": [
+    {
+      "id": "functional-1",
+      "snapshotId": "snapshot-f24baf05-fa97-4dd9-927f-4d15468629b0",
+      "perspective": "functional",
+      "areaIds": [
+        "governance"
+      ],
+      "fileIds": [
+        "file-1",
+        "file-2",
+        "file-3",
+        "file-4",
+        "file-5"
+      ],
+      "hunkIds": [
+        "file-1-h1",
+        "file-2-h1",
+        "file-3-h1",
+        "file-4-h1",
+        "file-5-h1"
+      ],
+      "required": true,
+      "status": "completed",
+      "outputPath": "results/snapshot-f24baf05-fa97-4dd9-927f-4d15468629b0/functional-1.json",
+      "coverage": {
+        "notApplicable": null,
+        "hunkIds": [
+          "file-1-h1",
+          "file-2-h1",
+          "file-3-h1",
+          "file-4-h1",
+          "file-5-h1"
+        ],
+        "fileIds": [
+          "file-1",
+          "file-2",
+          "file-3",
+          "file-4",
+          "file-5"
+        ]
+      },
+      "resultKey": "f747ad3353d82ccb6f30242b7ea6a8ac4448c6548a00e4083e4ce857c81812f2",
+      "summary": "The feature selector, checklist and 19-requirement / 41-task mappings were checked as planning artifacts.",
+      "observations": [
+        "Implemented: the feature path resolves through the repository PowerShell scripts. Not assessed: runtime behavior; the checkpoint records are traceability only."
+      ]
+    },
+    {
+      "id": "standards-2",
+      "snapshotId": "snapshot-f24baf05-fa97-4dd9-927f-4d15468629b0",
+      "perspective": "standards",
+      "areaIds": [
+        "governance"
+      ],
+      "fileIds": [
+        "file-1",
+        "file-2",
+        "file-3",
+        "file-4",
+        "file-5"
+      ],
+      "hunkIds": [
+        "file-1-h1",
+        "file-2-h1",
+        "file-3-h1",
+        "file-4-h1",
+        "file-5-h1"
+      ],
+      "required": true,
+      "status": "completed",
+      "outputPath": "results/snapshot-f24baf05-fa97-4dd9-927f-4d15468629b0/standards-2.json",
+      "coverage": {
+        "notApplicable": null,
+        "hunkIds": [
+          "file-1-h1",
+          "file-2-h1",
+          "file-3-h1",
+          "file-4-h1",
+          "file-5-h1"
+        ],
+        "fileIds": [
+          "file-1",
+          "file-2",
+          "file-3",
+          "file-4",
+          "file-5"
+        ]
+      },
+      "resultKey": "2d367af7977ecbc3f2cba896149c324fb7edfcdb3be2ae9d6806b0fff02ee276",
+      "summary": "The feature pointer and traceability records follow the repository Spec Kit conventions.",
+      "observations": [
+        "Criteria: .specify/scripts/powershell/common.ps1 feature_directory precedence; .specify/templates/checklist-template.md; .specify/memory/constitution.md VIII. No approval was inferred."
+      ]
+    },
+    {
+      "id": "readiness-3",
+      "snapshotId": "snapshot-f24baf05-fa97-4dd9-927f-4d15468629b0",
+      "perspective": "readiness",
+      "areaIds": [
+        "governance"
+      ],
+      "fileIds": [
+        "file-1",
+        "file-2",
+        "file-3",
+        "file-4",
+        "file-5"
+      ],
+      "hunkIds": [
+        "file-1-h1",
+        "file-2-h1",
+        "file-3-h1",
+        "file-4-h1",
+        "file-5-h1"
+      ],
+      "required": true,
+      "status": "completed",
+      "outputPath": "results/snapshot-f24baf05-fa97-4dd9-927f-4d15468629b0/readiness-3.json",
+      "coverage": {
+        "notApplicable": null,
+        "hunkIds": [
+          "file-1-h1",
+          "file-2-h1",
+          "file-3-h1",
+          "file-4-h1",
+          "file-5-h1"
+        ],
+        "fileIds": [
+          "file-1",
+          "file-2",
+          "file-3",
+          "file-4",
+          "file-5"
+        ]
+      },
+      "resultKey": "a09f8e7889e8ef0c22d7e4de6284a85ed185c0dcd1ed87fcec01f04763cc8673",
+      "summary": "Checklist and checkpoint status were compared to the underlying planning artifacts.",
+      "observations": [
+        "The checklist notes distinguish specification quality from delivery and human approval. PR metadata is not applicable before a PR exists."
+      ]
+    },
+    {
+      "id": "accessibility-4",
+      "snapshotId": "snapshot-f24baf05-fa97-4dd9-927f-4d15468629b0",
+      "perspective": "accessibility",
+      "areaIds": [
+        "governance"
+      ],
+      "fileIds": [
+        "file-1",
+        "file-2",
+        "file-3",
+        "file-4",
+        "file-5"
+      ],
+      "hunkIds": [
+        "file-1-h1",
+        "file-2-h1",
+        "file-3-h1",
+        "file-4-h1",
+        "file-5-h1"
+      ],
+      "required": true,
+      "status": "completed",
+      "outputPath": "results/snapshot-f24baf05-fa97-4dd9-927f-4d15468629b0/accessibility-4.json",
+      "coverage": {
+        "notApplicable": "Governance artifacts do not add or change a product control, screen, or interaction.",
+        "hunkIds": [
+          "file-1-h1",
+          "file-2-h1",
+          "file-3-h1",
+          "file-4-h1",
+          "file-5-h1"
+        ],
+        "fileIds": [
+          "file-1",
+          "file-2",
+          "file-3",
+          "file-4",
+          "file-5"
+        ]
+      },
+      "resultKey": "25e00181008fa1bed2c5f878b7532344abf699d7f9bb77e822c1e7fd1be83591",
+      "summary": "No changed interaction is defined by the tooling pointer or checkpoint records.",
+      "observations": []
+    },
+    {
+      "id": "security-5",
+      "snapshotId": "snapshot-f24baf05-fa97-4dd9-927f-4d15468629b0",
+      "perspective": "security",
+      "areaIds": [
+        "governance"
+      ],
+      "fileIds": [
+        "file-1",
+        "file-2",
+        "file-3",
+        "file-4",
+        "file-5"
+      ],
+      "hunkIds": [
+        "file-1-h1",
+        "file-2-h1",
+        "file-3-h1",
+        "file-4-h1",
+        "file-5-h1"
+      ],
+      "required": true,
+      "status": "completed",
+      "outputPath": "results/snapshot-f24baf05-fa97-4dd9-927f-4d15468629b0/security-5.json",
+      "coverage": {
+        "hunkIds": [
+          "file-1-h1",
+          "file-2-h1",
+          "file-3-h1",
+          "file-4-h1",
+          "file-5-h1"
+        ],
+        "fileIds": [
+          "file-1",
+          "file-2",
+          "file-3",
+          "file-4",
+          "file-5"
+        ],
+        "notApplicable": "No executable or deployment policy change in governance files."
+      },
+      "resultKey": "95d97b92571b9b422168e9fea158c97f39ed482bf5def0923a7ed8620b319332",
+      "summary": "Pointer and traceability records do not introduce a runtime trust boundary.",
+      "observations": [
+        "The pinned feature directory remains inside the workspace."
+      ]
+    },
+    {
+      "id": "functional-6",
+      "snapshotId": "snapshot-f24baf05-fa97-4dd9-927f-4d15468629b0",
+      "perspective": "functional",
+      "areaIds": [
+        "contracts"
+      ],
+      "fileIds": [
+        "file-6",
+        "file-7",
+        "file-11"
+      ],
+      "hunkIds": [
+        "file-6-h1",
+        "file-7-h1",
+        "file-11-h1"
+      ],
+      "required": true,
+      "status": "completed",
+      "outputPath": "results/snapshot-f24baf05-fa97-4dd9-927f-4d15468629b0/functional-6.json",
+      "coverage": {
+        "notApplicable": null,
+        "hunkIds": [
+          "file-6-h1",
+          "file-7-h1",
+          "file-11-h1"
+        ],
+        "fileIds": [
+          "file-6",
+          "file-7",
+          "file-11"
+        ]
+      },
+      "resultKey": "c7aefc4b8b7a0b754b7e921d28479bfeccbfec18d34795202edd0fdf32ce8598",
+      "summary": "Reviewed proposed legacy compatibility, tagged upload, review lifecycle, and filter contracts; no runtime behavior delivered in this snapshot.",
+      "observations": [
+        "Partial: legacy preservation, tagged upload, private filtering, one-review lifecycle and error handling are described only. The post-upload refresh error contract is incomplete."
+      ]
+    },
+    {
+      "id": "standards-7",
+      "snapshotId": "snapshot-f24baf05-fa97-4dd9-927f-4d15468629b0",
+      "perspective": "standards",
+      "areaIds": [
+        "contracts"
+      ],
+      "fileIds": [
+        "file-6",
+        "file-7",
+        "file-11"
+      ],
+      "hunkIds": [
+        "file-6-h1",
+        "file-7-h1",
+        "file-11-h1"
+      ],
+      "required": true,
+      "status": "completed",
+      "outputPath": "results/snapshot-f24baf05-fa97-4dd9-927f-4d15468629b0/standards-7.json",
+      "coverage": {
+        "notApplicable": null,
+        "hunkIds": [
+          "file-6-h1",
+          "file-7-h1",
+          "file-11-h1"
+        ],
+        "fileIds": [
+          "file-6",
+          "file-7",
+          "file-11"
+        ]
+      },
+      "resultKey": "25e945f366f879d7a12a51043c1ca88a6251d8849eecac6ddcd6e818a54b0a03",
+      "summary": "Checked the spec, contract and runbook against repository governance and existing MVC/JPA conventions.",
+      "observations": [
+        "Criteria: constitution I–VI and VIII; unchanged URL methods and schema migration/rollback notes are explicit. Existing Spring/JPA stack is preserved in the design."
+      ]
+    },
+    {
+      "id": "readiness-8",
+      "snapshotId": "snapshot-f24baf05-fa97-4dd9-927f-4d15468629b0",
+      "perspective": "readiness",
+      "areaIds": [
+        "contracts"
+      ],
+      "fileIds": [
+        "file-6",
+        "file-7",
+        "file-11"
+      ],
+      "hunkIds": [
+        "file-6-h1",
+        "file-7-h1",
+        "file-11-h1"
+      ],
+      "required": true,
+      "status": "completed",
+      "outputPath": "results/snapshot-f24baf05-fa97-4dd9-927f-4d15468629b0/readiness-8.json",
+      "coverage": {
+        "notApplicable": null,
+        "hunkIds": [
+          "file-6-h1",
+          "file-7-h1",
+          "file-11-h1"
+        ],
+        "fileIds": [
+          "file-6",
+          "file-7",
+          "file-11"
+        ]
+      },
+      "resultKey": "81f2b3dc59dbf63b338e31db43ee57b1434ec939c3ca96dfa22d110191450c17",
+      "summary": "Runbook and proposed implementation claims are clearly separated; checked forward and backward schema compatibility instructions.",
+      "observations": [
+        "No deployment or database migration was claimed. Real Oracle evidence and human approvals are pending."
+      ]
+    },
+    {
+      "id": "accessibility-9",
+      "snapshotId": "snapshot-f24baf05-fa97-4dd9-927f-4d15468629b0",
+      "perspective": "accessibility",
+      "areaIds": [
+        "contracts"
+      ],
+      "fileIds": [
+        "file-6",
+        "file-7",
+        "file-11"
+      ],
+      "hunkIds": [
+        "file-6-h1",
+        "file-7-h1",
+        "file-11-h1"
+      ],
+      "required": true,
+      "status": "completed",
+      "outputPath": "results/snapshot-f24baf05-fa97-4dd9-927f-4d15468629b0/accessibility-9.json",
+      "coverage": {
+        "hunkIds": [
+          "file-6-h1",
+          "file-7-h1",
+          "file-11-h1"
+        ],
+        "notApplicable": null,
+        "fileIds": [
+          "file-6",
+          "file-7",
+          "file-11"
+        ]
+      },
+      "resultKey": "57edcd1a95936d3675d59e2e397431a09fe6d43068beb2c5d6926e8316c66e2c",
+      "summary": "Static WCAG 2.2 AA design review: labeled controls, a keyboard file picker, focus, associated errors, live feedback and non-color state are planned.",
+      "observations": [
+        "WCAG 2.2 criteria 2.1.1, 2.4.7, 3.3.1, 3.3.2 and 4.1.3 reviewed as design requirements. Browser, accessibility-tree and assistive-technology behavior were not assessed."
+      ]
+    },
+    {
+      "id": "security-10",
+      "snapshotId": "snapshot-f24baf05-fa97-4dd9-927f-4d15468629b0",
+      "perspective": "security",
+      "areaIds": [
+        "contracts"
+      ],
+      "fileIds": [
+        "file-6",
+        "file-7",
+        "file-11"
+      ],
+      "hunkIds": [
+        "file-6-h1",
+        "file-7-h1",
+        "file-11-h1"
+      ],
+      "required": true,
+      "status": "completed",
+      "outputPath": "results/snapshot-f24baf05-fa97-4dd9-927f-4d15468629b0/security-10.json",
+      "coverage": {
+        "notApplicable": null,
+        "fileIds": [
+          "file-6",
+          "file-7",
+          "file-11"
+        ],
+        "hunkIds": [
+          "file-6-h1",
+          "file-7-h1",
+          "file-11-h1"
+        ]
+      },
+      "resultKey": "bb5a60cf1d895d695366fc6bc85f3c93573f1d9e441668fdf31bff0dcef490e0",
+      "summary": "Guard assessor and independent verifier examined the proposed HTTP, persistence and recovery boundaries.",
+      "observations": [
+        "Scope: OWASP Top 10:2025, changed design only. Clearing the filter is not described as logout; shared-workstation use is not established, so this is not retained as a separate defect."
+      ]
+    },
+    {
+      "id": "functional-11",
+      "snapshotId": "snapshot-f24baf05-fa97-4dd9-927f-4d15468629b0",
+      "perspective": "functional",
+      "areaIds": [
+        "planning"
+      ],
+      "fileIds": [
+        "file-8",
+        "file-9",
+        "file-10",
+        "file-12"
+      ],
+      "hunkIds": [
+        "file-8-h1",
+        "file-9-h1",
+        "file-10-h1",
+        "file-12-h1"
+      ],
+      "required": true,
+      "status": "completed",
+      "outputPath": "results/snapshot-f24baf05-fa97-4dd9-927f-4d15468629b0/functional-11.json",
+      "coverage": {
+        "hunkIds": [
+          "file-8-h1",
+          "file-9-h1",
+          "file-10-h1",
+          "file-12-h1"
+        ],
+        "notApplicable": null,
+        "fileIds": [
+          "file-8",
+          "file-9",
+          "file-10",
+          "file-12"
+        ]
+      },
+      "resultKey": "d99ff637b94ee5700e11c89a2da4bd4a2e47d6092375e93cbe61e16f34689c19",
+      "summary": "Reviewed planned sequencing, legacy behavior preservation and test gates.",
+      "observations": [
+        "Partial: setup records the context-test result, but independent behavior checks run after foundational changes. Feature behavior is planned, not implemented."
+      ]
+    },
+    {
+      "id": "standards-12",
+      "snapshotId": "snapshot-f24baf05-fa97-4dd9-927f-4d15468629b0",
+      "perspective": "standards",
+      "areaIds": [
+        "planning"
+      ],
+      "fileIds": [
+        "file-8",
+        "file-9",
+        "file-10",
+        "file-12"
+      ],
+      "hunkIds": [
+        "file-8-h1",
+        "file-9-h1",
+        "file-10-h1",
+        "file-12-h1"
+      ],
+      "required": true,
+      "status": "completed",
+      "outputPath": "results/snapshot-f24baf05-fa97-4dd9-927f-4d15468629b0/standards-12.json",
+      "coverage": {
+        "hunkIds": [
+          "file-8-h1",
+          "file-9-h1",
+          "file-10-h1",
+          "file-12-h1"
+        ],
+        "notApplicable": null,
+        "fileIds": [
+          "file-8",
+          "file-9",
+          "file-10",
+          "file-12"
+        ]
+      },
+      "resultKey": "ef230abd9cb9bcbb03de467c64d8f8b8a0af32d59d74e4c2d9c98bbd863c205e",
+      "summary": "Checked plan and task conventions against the constitution and Spec Kit templates.",
+      "observations": [
+        "Criteria: constitution I–VIII and .specify/templates/tasks-template.md. The task ID namespaces are explicit; human review is not inferred. Behavior baseline sequencing is recorded once under functional."
+      ]
+    },
+    {
+      "id": "readiness-13",
+      "snapshotId": "snapshot-f24baf05-fa97-4dd9-927f-4d15468629b0",
+      "perspective": "readiness",
+      "areaIds": [
+        "planning"
+      ],
+      "fileIds": [
+        "file-8",
+        "file-9",
+        "file-10",
+        "file-12"
+      ],
+      "hunkIds": [
+        "file-8-h1",
+        "file-9-h1",
+        "file-10-h1",
+        "file-12-h1"
+      ],
+      "required": true,
+      "status": "completed",
+      "outputPath": "results/snapshot-f24baf05-fa97-4dd9-927f-4d15468629b0/readiness-13.json",
+      "coverage": {
+        "hunkIds": [
+          "file-8-h1",
+          "file-9-h1",
+          "file-10-h1",
+          "file-12-h1"
+        ],
+        "notApplicable": null,
+        "fileIds": [
+          "file-8",
+          "file-9",
+          "file-10",
+          "file-12"
+        ]
+      },
+      "resultKey": "ba8f6495a7d2c82e9c2648034dbe2a83e80d43c2dba6ce76b85d2178ef8a2f58",
+      "summary": "Reviewed the quickstart as a pre-release procedure; no PR metadata exists.",
+      "observations": [
+        "Not assessed: real Java 8, Oracle, browser, timing results or approval. Quickstart baseline identifies H2 and host Java 17."
+      ]
+    },
+    {
+      "id": "accessibility-14",
+      "snapshotId": "snapshot-f24baf05-fa97-4dd9-927f-4d15468629b0",
+      "perspective": "accessibility",
+      "areaIds": [
+        "planning"
+      ],
+      "fileIds": [
+        "file-8",
+        "file-9",
+        "file-10",
+        "file-12"
+      ],
+      "hunkIds": [
+        "file-8-h1",
+        "file-9-h1",
+        "file-10-h1",
+        "file-12-h1"
+      ],
+      "required": true,
+      "status": "completed",
+      "outputPath": "results/snapshot-f24baf05-fa97-4dd9-927f-4d15468629b0/accessibility-14.json",
+      "coverage": {
+        "hunkIds": [
+          "file-8-h1",
+          "file-9-h1",
+          "file-10-h1",
+          "file-12-h1"
+        ],
+        "notApplicable": null,
+        "fileIds": [
+          "file-8",
+          "file-9",
+          "file-10",
+          "file-12"
+        ]
+      },
+      "resultKey": "59157d10e0739677202ab5b3d71c9bd6d57323e3cadb1629e73c16cc91a57655",
+      "summary": "Static WCAG 2.2 AA review of the planned browser and manual verification.",
+      "observations": [
+        "Quickstart journey 7 and T037 require keyboard journeys, focus, labels, status/errors, rendered contrast, reflow and target checks. Those are release gates, not conformance evidence. No rendered implementation is present in the commit."
+      ]
+    },
+    {
+      "id": "security-15",
+      "snapshotId": "snapshot-f24baf05-fa97-4dd9-927f-4d15468629b0",
+      "perspective": "security",
+      "areaIds": [
+        "planning"
+      ],
+      "fileIds": [
+        "file-8",
+        "file-9",
+        "file-10",
+        "file-12"
+      ],
+      "hunkIds": [
+        "file-8-h1",
+        "file-9-h1",
+        "file-10-h1",
+        "file-12-h1"
+      ],
+      "required": true,
+      "status": "completed",
+      "outputPath": "results/snapshot-f24baf05-fa97-4dd9-927f-4d15468629b0/security-15.json",
+      "coverage": {
+        "notApplicable": null,
+        "fileIds": [
+          "file-8",
+          "file-9",
+          "file-10",
+          "file-12"
+        ],
+        "hunkIds": [
+          "file-8-h1",
+          "file-9-h1",
+          "file-10-h1",
+          "file-12-h1"
+        ]
+      },
+      "resultKey": "2729cc5881c1c71c32ba3a499d36e4524d1ad0e98275a5ea53e4ffc2e18c8f9a",
+      "summary": "Guard assessor and independent verifier examined the proposed rollout and tagged-write acceptance requirements.",
+      "observations": [
+        "Scope: selected access-control, transport, request integrity and sensitive-data risks in committed documents. No deployed controls or working-tree implementation were tested."
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "criterion": "Spec REQ-001 and REQ-018; web contract requires authoritative filtered results and independent per-file results.",
+      "consequence": "A successful save followed by a failed gallery GET can leave stale cards presented as current or misreport the upload as failed, prompting a duplicate retry.",
+      "claim": "The filtered upload contract does not define a failed refresh after files have already been saved.",
+      "severity": "Medium",
+      "remediation": "Keep the actual per-file outcome, explicitly mark that the gallery could not refresh, retain the filter and offer a retry that only refreshes. Add a committed-upload/failed-GET acceptance case.",
+      "id": "filter-refresh-outcome",
+      "anchors": [
+        {
+          "fileId": "file-6",
+          "startLine": 79,
+          "endLine": 83,
+          "hunkId": "file-6-h1",
+          "side": "new"
+        }
+      ],
+      "sources": [
+        "functional-6"
+      ],
+      "disposition": "accepted",
+      "reason": "The pinned contract separates errors and per-file results, but defines no branch for a successful save followed by a failed refresh."
+    },
+    {
+      "criterion": "Constitution I and VII; plan.md item 1.1 precedes foundational changes; T010 is in Phase 3.",
+      "remediation": "Move the legacy five-route characterization test and its baseline run before T002–T008. Keep review-era fixture checks in Phase 3.",
+      "anchors": [
+        {
+          "side": "new",
+          "startLine": 30,
+          "fileId": "file-12",
+          "endLine": 40,
+          "hunkId": "file-12-h1"
+        }
+      ],
+      "claim": "The execution order records only a context-test baseline and defers five-route behavior tests until after persistence and access changes.",
+      "consequence": "Tests authored against the modified application can encode a regression as expected behavior rather than preserving the original URLs, response shapes and access rules.",
+      "id": "capture-legacy-before-changes",
+      "severity": "Medium",
+      "sources": [
+        "functional-11"
+      ],
+      "disposition": "accepted",
+      "reason": "Pinned T001 and T010 put behavior-level evidence after foundation; the context test proves no original routes or access contracts."
+    },
+    {
+      "criterion": "Task T036 explicitly requires URL, driver and dialect overrides; committed src/test/resources/application-test.properties sets H2 driver and dialect.",
+      "remediation": "List all three Oracle overrides along with database replacement NONE and a safe DDL mode, or link directly to the complete T036 configuration.",
+      "anchors": [
+        {
+          "side": "new",
+          "startLine": 33,
+          "fileId": "file-9",
+          "endLine": 37,
+          "hunkId": "file-9-h1"
+        }
+      ],
+      "claim": "The Oracle test instructions omit explicit JDBC driver and Hibernate dialect overrides.",
+      "consequence": "Following the quickstart can keep the H2 driver or dialect from application-test.properties even with the Oracle URL, so the intended Oracle acceptance tests fail at connection or use the wrong SQL dialect.",
+      "id": "oracle-test-settings",
+      "severity": "Medium",
+      "sources": [
+        "readiness-13"
+      ],
+      "disposition": "accepted",
+      "reason": "Pinned application-test.properties sets org.h2.Driver and H2Dialect, while T036 requires both overrides and quickstart does not state them."
+    },
+    {
+      "vector": "security",
+      "consequence": "The current Basic-authenticated upload and delete already lack CSRF checks. Under the proposal, a forged browser write could also persist tags or remove the associated review along with its photo; Basic authentication does not establish request intent.",
+      "severity": "Medium",
+      "remediation": "Protect browser upload and delete as well as review. If legacy programmatic clients need an exemption, make it unavailable to browser-managed credentials and verify denied operations cannot write.",
+      "anchors": [
+        {
+          "startLine": 41,
+          "hunkId": "file-6-h1",
+          "side": "new",
+          "fileId": "file-6",
+          "endLine": 49
+        },
+        {
+          "startLine": 116,
+          "hunkId": "file-6-h1",
+          "side": "new",
+          "fileId": "file-6",
+          "endLine": 125
+        }
+      ],
+      "id": "csrf-evidence-writes",
+      "claim": "Review-only CSRF protection leaves new evidence effects on token-exempt browser writes.",
+      "criterion": "OWASP Top 10:2025 A01 Broken Access Control; proposed contract and unchanged Spring Security policy.",
+      "sources": [
+        "security-10"
+      ],
+      "disposition": "accepted",
+      "reason": "Guard verified increased design impact; existing exemption pre-dates the branch. Medium reflects a proposed change, not a confirmed new runtime flaw."
+    },
+    {
+      "vector": "security",
+      "consequence": "Private, no-store protects cached responses, not browser history. The design also does not establish query redaction in access logs or telemetry; no actual disclosure was observed.",
+      "severity": "Low",
+      "remediation": "Keep the blank entry link. If retaining the GET query, require redaction in request logs/traces, a restrictive referrer policy and explicit documentation of browser history exposure.",
+      "anchors": [
+        {
+          "startLine": 28,
+          "hunkId": "file-6-h1",
+          "side": "new",
+          "fileId": "file-6",
+          "endLine": 37
+        }
+      ],
+      "id": "filter-url-handling",
+      "claim": "The staff-only filter puts unit codes in navigable URLs without defining how to handle URL copies.",
+      "criterion": "OWASP Top 10:2025 A01 and A09; REQ-015 and research.md no-tag-logging requirement.",
+      "sources": [
+        "security-10"
+      ],
+      "disposition": "accepted",
+      "reason": "Guard verified URL/history exposure despite no-store; actual telemetry or referrer leakage is unconfirmed."
+    },
+    {
+      "vector": "security",
+      "consequence": "New backups and restored schemas can retain photos and staff-only review metadata after rehearsal or photo deletion; access control alone does not establish protection or disposal.",
+      "severity": "Medium",
+      "remediation": "Name approved encrypted backup and restore locations, specify who owns key access and expiry, and require disposal of temporary copies after rehearsal under the applicable retention policy.",
+      "anchors": [
+        {
+          "startLine": 102,
+          "hunkId": "file-7-h1",
+          "side": "new",
+          "fileId": "file-7",
+          "endLine": 105
+        },
+        {
+          "startLine": 143,
+          "hunkId": "file-7-h1",
+          "side": "new",
+          "fileId": "file-7",
+          "endLine": 145
+        }
+      ],
+      "id": "recovery-copy-lifecycle",
+      "claim": "The migration and rollback runbook requires restricted backups but does not define encryption or cleanup for backup and restore copies.",
+      "criterion": "OWASP Top 10:2025 A04 Cryptographic Failures; runbook recovery data and operational retention responsibilities.",
+      "sources": [
+        "security-10"
+      ],
+      "disposition": "accepted",
+      "reason": "Guard verified backups are access-controlled, but migration steps do not cover encrypted copies or disposal."
+    },
+    {
+      "vector": "security",
+      "consequence": "The single configured ADMIN and general staff guard reduce current exposure, but a task can be marked done with presentation-only checks and no test of direct unauthorized persistence.",
+      "severity": "Low",
+      "remediation": "Add the ADMIN guard to the tagged write tasks and verify denied HTTP and direct-service requests leave storage unchanged; keep the untagged legacy path.",
+      "anchors": [
+        {
+          "startLine": 93,
+          "hunkId": "file-12-h1",
+          "side": "new",
+          "fileId": "file-12",
+          "endLine": 100
+        }
+      ],
+      "id": "tagged-write-authorization-test",
+      "claim": "Tagged-upload tasks require ADMIN-only output but do not explicitly test or require ADMIN before a tagged save.",
+      "criterion": "OWASP Top 10:2025 A01; contracts/web.md requires HTTP and service authorization for staff-only operations.",
+      "sources": [
+        "security-15"
+      ],
+      "disposition": "accepted",
+      "reason": "General guard and single ADMIN account compensate in part; this is a low-severity implementation-task and test omission."
+    },
+    {
+      "vector": "security",
+      "consequence": "The loopback HTTP check is not unsafe, but the runbook does not ensure an off-host listener protects Basic credentials and staff metadata. Deployed transport was not tested.",
+      "severity": "Low",
+      "remediation": "Keep HTTP local to isolated testing. Before off-host acceptance, verify HTTPS at ingress, prevent bypass to a plaintext origin, and verify secure CSRF cookie delivery.",
+      "anchors": [
+        {
+          "startLine": 64,
+          "hunkId": "file-9-h1",
+          "side": "new",
+          "fileId": "file-9",
+          "endLine": 82
+        }
+      ],
+      "id": "staff-https-gate",
+      "claim": "The quickstart does not make HTTPS verification a gate before staff authenticate off-host.",
+      "criterion": "OWASP Top 10:2025 A04 Cryptographic Failures; Basic credentials require a protected connection.",
+      "sources": [
+        "security-15"
+      ],
+      "disposition": "accepted",
+      "reason": "Loopback readiness is not an exposure. Retained as a low-severity off-host release-gate omission."
+    }
+  ],
+  "limitations": [
+    {
+      "id": "scope-committed",
+      "summary": "The snapshot is main...HEAD and contains planning artifacts only. Uncommitted P01, runtime tests, deployed security/environment and rendered accessibility are not assessed.",
+      "blocking": false
+    }
+  ],
+  "artifacts": {
+    "report": "review.md",
+    "reportDigest": "e303107cff923027aa13c0f86d98a958cc6b452d4216e0c6fbb66ec71c998d6e"
+  },
+  "outcome": "approve_with_comments",
+  "scope": {
+    "rationale": "Four requested perspectives plus pre-PR documentation readiness; committed branch only.",
+    "profile": "custom",
+    "mode": "sweep",
+    "depth": "standard"
+  },
+  "reasons": [
+    {
+      "hunkIds": [],
+      "id": "R1",
+      "title": "Select the feature and track plan coverage",
+      "fileIds": [
+        "file-1",
+        "file-2",
+        "file-3",
+        "file-4",
+        "file-5"
+      ],
+      "why": "Point Spec Kit and contributors at this feature and map its quality gates."
+    },
+    {
+      "hunkIds": [],
+      "id": "R2",
+      "title": "Define the evidence behavior and boundaries",
+      "fileIds": [
+        "file-6",
+        "file-7",
+        "file-11"
+      ],
+      "why": "Specify expected journeys, metadata visibility, and how the existing photo row would store the new values."
+    },
+    {
+      "hunkIds": [],
+      "id": "R3",
+      "title": "Prepare implementation and verification",
+      "fileIds": [
+        "file-8",
+        "file-9",
+        "file-10",
+        "file-12"
+      ],
+      "why": "Sequence development and describe how to validate the proposed feature without changing the existing stack."
+    }
+  ],
+  "changeMap": {
+    "boxes": [],
+    "title": "Evidence moderation planning artifacts",
+    "parts": [
+      {
+        "change": "changed",
+        "id": "scope",
+        "before": "No evidence feature pointer or quality gates",
+        "box": null,
+        "label": "Feature pointer and checkpoints",
+        "fileIds": [
+          "file-1",
+          "file-2",
+          "file-3",
+          "file-4",
+          "file-5"
+        ],
+        "reasonIds": [
+          "R1"
+        ],
+        "after": "Pin the feature and map planning coverage"
+      },
+      {
+        "change": "new",
+        "id": "design",
+        "before": null,
+        "box": null,
+        "label": "Requirements and contracts",
+        "fileIds": [
+          "file-6",
+          "file-7",
+          "file-11"
+        ],
+        "reasonIds": [
+          "R2"
+        ],
+        "after": "Describe the proposed web, service and Oracle behavior"
+      },
+      {
+        "change": "new",
+        "id": "steps",
+        "before": null,
+        "box": null,
+        "label": "Plan, tasks and quickstart",
+        "fileIds": [
+          "file-8",
+          "file-9",
+          "file-10",
+          "file-12"
+        ],
+        "reasonIds": [
+          "R3"
+        ],
+        "after": "Sequence implementation and acceptance checks"
+      }
+    ],
+    "links": [
+      {
+        "kind": "checks",
+        "anchor": {
+          "fileId": "file-12",
+          "side": "new",
+          "hunkId": "file-12-h1",
+          "startLine": 3,
+          "endLine": 5
+        },
+        "uncertainty": null,
+        "change": "new",
+        "from": "steps",
+        "to": "design",
+        "label": "Verifies requirements"
+      }
+    ],
+    "description": "The branch adds requirements, contracts and implementation instructions, but no runtime changes."
+  },
+  "reviewers": [
+    {
+      "reason": "Requested perspective or applicable pre-PR documentation review.",
+      "decision": "selected",
+      "perspective": "functional"
+    },
+    {
+      "reason": "Requested perspective or applicable pre-PR documentation review.",
+      "decision": "selected",
+      "perspective": "standards"
+    },
+    {
+      "reason": "Requested perspective or applicable pre-PR documentation review.",
+      "decision": "selected",
+      "perspective": "readiness"
+    },
+    {
+      "reason": "Requested perspective or applicable pre-PR documentation review.",
+      "decision": "selected",
+      "perspective": "accessibility"
+    },
+    {
+      "reason": "Requested perspective or applicable pre-PR documentation review.",
+      "decision": "selected",
+      "perspective": "security"
+    }
+  ]
+}

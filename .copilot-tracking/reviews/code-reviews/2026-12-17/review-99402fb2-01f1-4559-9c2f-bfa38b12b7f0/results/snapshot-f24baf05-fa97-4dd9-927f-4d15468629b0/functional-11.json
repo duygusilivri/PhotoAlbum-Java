@@ -1,0 +1,46 @@
+{
+  "findings": [
+    {
+      "criterion": "Constitution I and VII; plan.md item 1.1 precedes foundational changes; T010 is in Phase 3.",
+      "remediation": "Move the legacy five-route characterization test and its baseline run before T002–T008. Keep review-era fixture checks in Phase 3.",
+      "anchors": [
+        {
+          "side": "new",
+          "startLine": 30,
+          "fileId": "file-12",
+          "endLine": 40,
+          "hunkId": "file-12-h1"
+        }
+      ],
+      "claim": "The execution order records only a context-test baseline and defers five-route behavior tests until after persistence and access changes.",
+      "consequence": "Tests authored against the modified application can encode a regression as expected behavior rather than preserving the original URLs, response shapes and access rules.",
+      "id": "capture-legacy-before-changes",
+      "severity": "Medium"
+    }
+  ],
+  "observations": [
+    "Partial: setup records the context-test result, but independent behavior checks run after foundational changes. Feature behavior is planned, not implemented."
+  ],
+  "reviewId": "review-99402fb2-01f1-4559-9c2f-bfa38b12b7f0",
+  "limitations": [],
+  "workItemId": "functional-11",
+  "schemaVersion": 1,
+  "execution": "completed",
+  "coverage": {
+    "hunkIds": [
+      "file-8-h1",
+      "file-9-h1",
+      "file-10-h1",
+      "file-12-h1"
+    ],
+    "notApplicable": null,
+    "fileIds": [
+      "file-8",
+      "file-9",
+      "file-10",
+      "file-12"
+    ]
+  },
+  "snapshotId": "snapshot-f24baf05-fa97-4dd9-927f-4d15468629b0",
+  "summary": "Reviewed planned sequencing, legacy behavior preservation and test gates."
+}

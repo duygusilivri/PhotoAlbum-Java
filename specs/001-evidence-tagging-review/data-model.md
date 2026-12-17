@@ -1,7 +1,8 @@
 # Data Model and Schema Runbook
 
 **Feature**: Evidence Tagging and Moderation Review  
-**Status**: Proposed; no schema or application changes executed  
+**Status**: Full-feature design proposed; unit-only P01 foundation implemented and tested
+with H2. No Oracle schema changes or migration/rollback rehearsals executed.
 **Decision**: Extend existing Photo; see [research.md](research.md) for the comparison.
 
 ## Existing Entity
@@ -10,6 +11,70 @@ Keep the `Photo` JPA entity, `PHOTOS` table, UUID primary key, BLOB photo conten
 original/stored filename, compatibility path, file size, MIME type, upload timestamp,
 dimensions and existing upload-time index unchanged. In particular do not recreate or
 rename the table, change photo IDs, replace BLOB storage or reinterpret `uploadedAt`.
+
+## Unit-Only P01 Stage
+
+This implemented foundation adds only nullable `Photo.unitCode` / `UNIT_CODE`, not the
+other four proposed fields below. It includes immutable `EvidenceTags`, shared Java 8
+normalization and the five existing native entity projections. No upload tagging API,
+gallery filter, staff unit display, learner field or review behavior is delivered yet.
+Legacy upload constructors remain compatible and leave the unit null; the statistics
+query retains its original twelve-column `Object[]` shape. Do not mark the full-feature
+foundation or stories complete on the strength of this subset.
+
+Units trim leading/trailing code points accepted by `Character.isWhitespace` or
+`Character.isSpaceChar`; blank becomes null. Stored case, internal whitespace and
+punctuation are retained. The limit is 32 Unicode code points, not UTF-16 code units;
+overlong input is rejected without truncation. No unit value enters `Photo.toString`.
+
+The mapping explicitly uses `VARCHAR2(32 CHAR)`, independent of session
+`NLS_LENGTH_SEMANTICS`. Oracle's [VARCHAR2 documentation](https://docs.oracle.com/en/database/oracle/oracle-database/21/sqlrf/Data-Types.html#GUID-0DC7FFAA-F03F-4448-8487-F2592496A510)
+defines `CHAR` in database-character-set code points, not bytes. Use an Oracle character
+set supporting the full Unicode range, such as AL32UTF8; a legacy character set is not
+made Unicode-capable by this column definition. Verify actual charset, JDBC round trips
+and supplementary-character boundaries on isolated Oracle before release. H2 Oracle-mode
+tests cover multibyte BMP storage and native hydration, while Java tests cover
+supplementary-code-point normalization; neither certifies Oracle storage.
+
+### Staged Forward Migration
+
+1. Pause writes for an approved deployment window. Record the deployed artifact, effective
+   configuration, Oracle version/charset/schema, photo count, IDs, BLOB hashes and
+   timestamps. Verify an access-controlled backup restores on an isolated copy.
+2. Both new runtime profiles now default to `update` plus
+   `hibernate.hbm2ddl.halt_on_error=true`. Explicitly set
+   `SPRING_JPA_HIBERNATE_DDL_AUTO=update` for deployment, check all profile/environment/
+   command-line overrides, and reject `create` or `create-drop` against retained data.
+   Keep test `create-drop` isolated.
+3. Rehearse a single new instance on the isolated copy. Hibernate should add only nullable
+   `UNIT_CODE VARCHAR2(32 CHAR)` with no backfill or default. Check `USER_TAB_COLUMNS`
+   (`CHAR_USED`, `CHAR_LENGTH`, `DATA_LENGTH`), boundary inserts and all five native
+   entity projections. Stop on errors or unexpected changes; Oracle DDL may commit
+   independently, so failed startup does not mean schema rollback.
+4. Verify old counts/IDs/BLOBs/metadata/timestamps and null units, retain a synthetic unit
+   across restart with `update`, and exercise legacy gallery/upload/detail/image/delete
+   flows. No UI tagging/filter test is claimed at this foundation stage.
+5. Only after successful rehearsal repeat the approved steps on the target, verify again
+   and resume traffic. Record the outcome without copying sensitive values into logs.
+   If expansion is partial, keep writes paused, inspect/fix the cause and rehearse
+   idempotent restart on another copy; never repair with `create`.
+
+### Staged Rollback
+
+1. Pause writes, stop the new artifact and take a fresh controlled backup.
+2. **Before starting the previous artifact**, set
+   `SPRING_JPA_HIBERNATE_DDL_AUTO=none`; its bundled runtime defaults may still be
+   destructive `create`.
+3. Restore only the previous application, retaining nullable `UNIT_CODE`. Old mappings
+   ignore the column and old uploads leave it null. Verify all legacy flows; deleting a
+   photo also deletes its unit. The old application cannot use unit metadata.
+4. Redeploy only the corrected/rehearsed unit artifact with `update`. There is no automatic
+   contraction: dropping `UNIT_CODE` loses all units and requires separate explicit
+   approval, DBA review and a restorable backup. If expansion damaged old data, restore a
+   verified backup and account for writes lost since that point.
+
+The following sections retain the proposed **full-feature** design and five-column
+runbook. They are not instructions to expand beyond this one-column stage.
 
 ## Additive Fields
 
@@ -103,9 +168,10 @@ Do not alter `findPhotosWithStatistics`'s `Object[]` contract.
    database backup including BLOBs. Verify the restore procedure on an isolated copy.
    Record photo count, existing IDs and representative BLOB hashes and timestamps.
    Never perform the rehearsal on a shared/live schema.
-3. Before any new artifact starts, change **both runtime properties files** from
-   `spring.jpa.hibernate.ddl-auto=create` to `update`, and enable
+3. Before any new artifact starts, ensure **both runtime properties files** use
+   `spring.jpa.hibernate.ddl-auto=update`, and enable
    `spring.jpa.properties.hibernate.hbm2ddl.halt_on_error=true`.
+   The P01 foundation supplies these defaults; older artifacts may not.
    Set `SPRING_JPA_HIBERNATE_DDL_AUTO=update` explicitly for the deployment to override
    stale settings; inspect profile/command-line overrides for `create`/`create-drop`.
    Do not change the isolated H2 test profile's `create-drop`.
@@ -143,8 +209,8 @@ Never use `create` as a repair step or report a failed startup as a completed mi
 1. Pause writes, stop the new application and record any post-deployment data to preserve.
    Take a fresh controlled backup before recovery. Do not start the old artifact yet.
 2. **Before starting the old artifact, set**
-   `SPRING_JPA_HIBERNATE_DDL_AUTO=none`. Its bundled default and Docker profile currently
-   contain `create`; an unguarded rollback would destroy retained evidence.
+   `SPRING_JPA_HIBERNATE_DDL_AUTO=none`. An artifact predating P01 bundles `create` in
+   its default and Docker profiles; an unguarded rollback would destroy retained evidence.
 3. Restore the previous application artifact only, retaining the five nullable columns.
    Its old mappings ignore them; untagged old-code inserts leave them null. Existing
    photo IDs/BLOBs and already saved evidence metadata remain in the database, but the
@@ -173,4 +239,6 @@ loss of writes since the restore point before approving that action.
 
 Oracle expansion/restart/rollback rehearsals, actual generated column semantics, native
 query hydration, timestamp round trips and parallel review/delete behaviour remain
-unexecuted. H2 tests and this runbook are not evidence that these Oracle checks passed.
+unexecuted against Oracle. P01's isolated H2 tests exercise the five current entity
+projections, original bytes/metadata and legacy-column inserts. They and this runbook
+are not evidence that the Oracle checks or deferred full-feature behavior passed.

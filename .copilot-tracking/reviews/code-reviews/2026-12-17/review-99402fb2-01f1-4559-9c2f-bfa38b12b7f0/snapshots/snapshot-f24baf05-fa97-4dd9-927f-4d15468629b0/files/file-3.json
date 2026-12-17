@@ -1,0 +1,490 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "snapshot-f24baf05-fa97-4dd9-927f-4d15468629b0",
+  "fileId": "file-3",
+  "lines": [
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 1,
+      "text": "# Specification Quality Checklist: Evidence Tagging and Moderation Review"
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 2,
+      "text": ""
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 3,
+      "text": "**Purpose**: Validate specification completeness and quality before proceeding to planning"
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 4,
+      "text": "**Created**: 2026-12-16"
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 5,
+      "text": "**Feature**: [spec.md](../spec.md)"
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 6,
+      "text": ""
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 7,
+      "text": "## Content Quality"
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 8,
+      "text": ""
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 9,
+      "text": "- [x] No implementation details (languages, frameworks, APIs)"
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 10,
+      "text": "- [x] Focused on user value and business needs"
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 11,
+      "text": "- [x] Written for non-technical stakeholders"
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 12,
+      "text": "- [x] All mandatory sections completed"
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 13,
+      "text": ""
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 14,
+      "text": "## Requirement Completeness"
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 15,
+      "text": ""
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 16,
+      "text": "- [x] No [NEEDS CLARIFICATION] markers remain"
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 17,
+      "text": "- [x] Requirements are testable and unambiguous"
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 18,
+      "text": "- [x] Success criteria are measurable"
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 19,
+      "text": "- [x] Success criteria are technology-agnostic (no implementation details)"
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 20,
+      "text": "- [x] All acceptance scenarios are defined"
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 21,
+      "text": "- [x] Edge cases are identified"
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 22,
+      "text": "- [x] Scope is clearly bounded"
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 23,
+      "text": "- [x] Dependencies and assumptions identified"
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 24,
+      "text": ""
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 25,
+      "text": "## Feature Readiness"
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 26,
+      "text": ""
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 27,
+      "text": "- [x] All functional requirements have clear acceptance criteria"
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 28,
+      "text": "- [x] User scenarios cover primary flows"
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 29,
+      "text": "- [x] Feature meets measurable outcomes defined in Success Criteria"
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 30,
+      "text": "- [x] No implementation details leak into specification"
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 31,
+      "text": ""
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 32,
+      "text": "## Notes"
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 33,
+      "text": ""
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 34,
+      "text": "- Validation iteration 2: the user resolved REQ-014 to the existing administrator account"
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 35,
+      "text": "  with account-level attribution, and REQ-015 to authenticated staff/reviewer visibility"
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 36,
+      "text": "  for all new metadata and unit filtering. Existing public photo access remains unchanged."
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 37,
+      "text": "- Clarification session 2026-12-16: three questions answered. Administrator-only review"
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 38,
+      "text": "  permission was already resolved and remains unchanged. Confirmed policies are deletion"
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 39,
+      "text": "  of the review with its evidence, a new Unreviewed item for replacement uploads, a"
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 40,
+      "text": "  500-character trimmed comment maximum, and optional free-text unit codes of 1-32"
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 41,
+      "text": "  trimmed characters with no format/catalogue check."
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 42,
+      "text": "- All 16 checklist items pass. Acceptance scenarios cover legacy compatibility, optional"
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 43,
+      "text": "  tags and validation, exact unit matching and reset, review validation and attribution,"
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 44,
+      "text": "  permissions, metadata privacy, duplicate/concurrent submissions, save failures,"
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 45,
+      "text": "  deletion/replacement lifecycle, comment boundaries of 0/1/500/501 and unit-code"
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 46,
+      "text": "  boundaries of 0/1/32/33."
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 47,
+      "text": "- Existing URL contracts are compatibility requirements, not newly designed interfaces."
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 48,
+      "text": "  Required environment credentials and schema/review gates come from the constitution;"
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 49,
+      "text": "  no storage design, new route or framework choice is prescribed."
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 50,
+      "text": "- Requirement definitions REQ-001 through REQ-019 are unique and sequential."
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 51,
+      "text": "- Human review is pending. Checklist completion will establish specification quality,"
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 52,
+      "text": "  not human approval or evidence that the feature has been implemented."
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 53,
+      "text": "- Items marked incomplete require spec updates before `/speckit.clarify` or `/speckit.plan`."
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 54,
+      "text": ""
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 55,
+      "text": "| Clarification taxonomy category | Status |"
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 56,
+      "text": "|--------------------------------|--------|"
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 57,
+      "text": "| Functional Scope & Behaviour | Resolved |"
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 58,
+      "text": "| Domain & Data Model | Resolved |"
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 59,
+      "text": "| Interaction & UX Flow | Resolved |"
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 60,
+      "text": "| Non-Functional Quality Attributes | Deferred: deployment, recovery and operational telemetry details belong in planning; existing security, privacy, accessibility and performance requirements remain. |"
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 61,
+      "text": "| Integration & External Dependencies | Clear |"
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 62,
+      "text": "| Edge Cases & Failure Handling | Resolved |"
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 63,
+      "text": "| Constraints & Tradeoffs | Clear |"
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 64,
+      "text": "| Terminology & Consistency | Clear |"
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 65,
+      "text": "| Completion Signals | Resolved |"
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 66,
+      "text": "| Misc / Placeholders | Resolved |"
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 67,
+      "text": ""
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 68,
+      "text": "No unresolved high-impact decision remains in the requested focus areas. Proceed to"
+    },
+    {
+      "hunkId": "file-3-h1",
+      "kind": "add",
+      "oldLine": null,
+      "newLine": 69,
+      "text": "`/speckit.plan`; human review of the specification and plan remains required before merge."
+    }
+  ]
+}
